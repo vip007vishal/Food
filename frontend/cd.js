@@ -435,13 +435,23 @@
             var hero = document.querySelector('.hero');
             /* timeline units → scroll distance. One unit = HERO_VH_PER_UNIT viewport heights, so the pin always
                lasts exactly as long as the timeline (hold + handoff included). */
-            var HERO_UNITS = 12.6, HERO_VH_PER_UNIT = mobile ? .3 : .32;
+            var HERO_VH_PER_UNIT = mobile ? .3 : .32, HERO_HANDOFF = 11.2;
+            /* the intro rises from below the viewport to --intro-final-offset (css: 8svh, 16svh ≤960) over the
+               handoff, so the pin must last exactly that much scroll after the handoff begins */
+            var HERO_UNITS = HERO_HANDOFF + (1 - (mobile ? .16 : .08)) / HERO_VH_PER_UNIT;
             var tl = gsap.timeline({
                 defaults: { ease: 'none' },
                 scrollTrigger: {
                     trigger: hero, start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * HERO_VH_PER_UNIT * (tl ? tl.duration() : HERO_UNITS)); },
                     pin: true, scrub: .35, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 3,
-                    onUpdate: function (self) { heroProgress = self.progress; }
+                    onUpdate: function (self) {
+                        heroProgress = self.progress;
+                        /* intro comes forward from the handoff on. Not a tweened z-index: ScrollTrigger restores the
+                           pinned element's inline styles on release, and its pin-spacer holds a copy */
+                        var fwd = self.progress * HERO_UNITS >= HERO_HANDOFF;
+                        hero.classList.toggle('is-handoff', fwd);
+                        if (self.pin && self.pin.parentNode !== hero.ownerDocument.body) self.pin.parentNode.style.zIndex = fwd ? 5 : 7;   /* the pin-spacer copies the hero's z-index and owns the stacking */
+                    }
                 }
             });
             tl.to('.hl-1', { xPercent: -65, opacity: 0, ease: 'power2.in', duration: 3 }, 0)
@@ -473,8 +483,7 @@
                 /* phase 6 – hold: nothing fades, moves or covers the CTA (9.85 → 11.2) */
                 .addLabel('ctaHold', 9.85)
                 /* phase 7 – handoff: spans the scroll distance in which the intro rises over the pin */
-                .addLabel('heroHandoff', 11.2)
-                .set('.hero', { zIndex: 5, immediateRender: false }, 'heroHandoff')
+                .addLabel('heroHandoff', HERO_HANDOFF)
                 .to('.hero-story2', { autoAlpha: 0, yPercent: -20, duration: .9, ease: 'power2.in' }, 'heroHandoff')
                 .to('.hero-media2 img', { scale: 1.12, duration: 1.4 }, 'heroHandoff')
                 .to('.hero-shade', { opacity: .88, duration: 1.4, ease: 'power1.in' }, 'heroHandoff')
@@ -508,7 +517,7 @@
                 var words = splitWords(el);
                 gsap.fromTo(words, { opacity: .16 }, {
                     opacity: 1, stagger: .12, ease: 'none',
-                    scrollTrigger: { trigger: el, start: 'top 90%', end: 'bottom 62%', scrub: true }
+                    scrollTrigger: { trigger: el, start: 'top 95%', end: 'bottom 100%', scrub: true }
                 });
             });
 
