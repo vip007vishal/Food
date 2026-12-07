@@ -50,7 +50,7 @@
     50%{ transform: translateY(-12px) rotate(5deg); }
 }
 .offer-slide-text h3 {
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(1.4rem, 3vw, 2rem);
     font-weight: 800;
     color: #fff;
@@ -135,7 +135,7 @@
     display: inline-block;
     background: linear-gradient(135deg, var(--orange-500), var(--red-500));
     color: #fff;
-    font-family: 'Outfit', monospace;
+    font-family: 'DM Sans', monospace;
     font-size: 1.05rem;
     font-weight: 800;
     letter-spacing: 2px;
@@ -199,7 +199,7 @@
 }
 .delivery-strip-left { flex: 1; }
 .delivery-strip-left h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: clamp(1.5rem, 3vw, 2.2rem);
     font-weight: 800;
     color: #fff;
@@ -241,7 +241,7 @@
     font-size: 1.8rem;
     font-weight: 900;
     color: var(--orange-400);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     line-height: 1;
 }
 .delivery-time-badge .time-label {
@@ -378,7 +378,7 @@
     margin-bottom: 12px;
 }
 .login-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.6rem;
     font-weight: 700;
     text-align: center;
@@ -481,7 +481,7 @@
     transition: all 0.2s;
     color: var(--text-dark);
     background: var(--orange-50);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
 }
 .otp-box:focus { border-color: var(--orange-500); background: #fff; box-shadow: 0 0 0 4px rgba(247,147,30,0.12); }
 .otp-box.filled { border-color: var(--orange-400); background: var(--orange-100); }
@@ -568,7 +568,7 @@
     opacity: 1;
 }
 .location-modal h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--text-dark);
@@ -718,7 +718,7 @@
     z-index: 2;
 }
 .cart-header h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.4rem;
     font-weight: 800;
     color: #fff;
@@ -733,7 +733,7 @@
     font-weight: 900;
     padding: 3px 12px;
     border-radius: 50px;
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     box-shadow: 0 4px 12px rgba(230,57,70,0.4);
 }
 .cart-header .modal-close {
@@ -828,7 +828,7 @@
     font-size: 1.05rem;
     font-weight: 900;
     color: var(--red-500);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
 }
 .cart-item-actions {
     display: flex;
@@ -874,7 +874,7 @@
     font-size: 0.95rem;
     font-weight: 800;
     color: var(--text-dark);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
 }
 .cart-item-remove {
     background: none;
@@ -906,7 +906,7 @@
     border: 2px dashed var(--orange-300);
     border-radius: 14px;
     font-size: 0.9rem;
-    font-family: 'Outfit', monospace;
+    font-family: 'DM Sans', monospace;
     letter-spacing: 2px;
     text-transform: uppercase;
     outline: none;
@@ -961,7 +961,7 @@
 }
 .cart-bill-row.total span:last-child {
     color: var(--red-500);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
 }
 
 .cart-checkout-footer {
@@ -1031,7 +1031,7 @@
     opacity: 1;
 }
 .payment-modal h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--text-dark);
@@ -1183,7 +1183,7 @@ body.order-confirmed-active {
 }
 
 .confirm-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 2rem;
     font-weight: 800;
     color: var(--text-dark);
@@ -1210,7 +1210,7 @@ body.order-confirmed-active {
     animation: slideUp 0.5s ease 0.7s both;
 }
 .confirm-order-id .label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; }
-.confirm-order-id .id { font-family: 'Outfit', monospace; font-size: 1.5rem; font-weight: 900; color: var(--orange-700); letter-spacing: 2px; margin-top: 4px; }
+.confirm-order-id .id { font-family: 'DM Sans', monospace; font-size: 1.5rem; font-weight: 900; color: var(--orange-700); letter-spacing: 2px; margin-top: 4px; }
 
 .confirm-eta-card {
     background: #fff;
@@ -1231,7 +1231,7 @@ body.order-confirmed-active {
 .eta-time {
     text-align: center;
 }
-.eta-time .minutes { font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 900; color: var(--orange-500); line-height: 1; }
+.eta-time .minutes { font-family: 'DM Sans', sans-serif; font-size: 2.2rem; font-weight: 900; color: var(--orange-500); line-height: 1; }
 .eta-time .min-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
 
 /* Order Tracking Timeline */
@@ -1535,7 +1535,7 @@ body.order-confirmed-active {
     justify-content: center;
 }
 .inv-shop-info h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.3rem;
     font-weight: 800;
     color: var(--text-dark);
@@ -1566,7 +1566,7 @@ body.order-confirmed-active {
 .inv-meta-val {
     font-size: 0.88rem;
     color: var(--text-dark);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'DM Sans', sans-serif;
 }
 .invoice-address-box {
     background: #fdf8f5;

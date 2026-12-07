@@ -24,6 +24,15 @@
         pendingFlow: null, // 'cart' | 'checkout'
     };
 
+    const SHOP_EMAIL = 'orders@chickendinner.com';
+    const SHOP_WHATSAPP_NUMBER = '919876543210';
+
+    /* Smooth scroll to the menu (uses Lenis via cd.js when present) */
+    function goMenu() {
+        if (window.CD && window.CD.scrollTo) window.CD.scrollTo('#menu', { offset: -10 });
+        else document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
     const DELIVERY_AGENTS = ['Ramesh K.', 'Suresh P.', 'Arjun M.', 'Karthik V.', 'Dinesh R.'];
     const OTP_DEMO = '123456';
 
@@ -476,7 +485,7 @@
                     <div class="empty-icon" style="font-size:4rem;">🛒</div>
                     <h4 style="font-size:1.1rem;font-weight:700;color:var(--text-dark);">Your cart is empty</h4>
                     <p style="font-size:0.85rem;text-align:center;">Add delicious items from our menu to get started!</p>
-                    <button class="btn-browse" id="browse-menu-btn" onclick="window.CDOrder.closeCart(); document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });">Browse Menu</button>
+                    <button class="btn-browse" id="browse-menu-btn" onclick="window.CDOrder.closeCart(); window.CD ? CD.scrollTo('#menu',{offset:-10}) : document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });">Browse Menu</button>
                 </div>
             `;
             if (billEl) billEl.style.display = 'none';
@@ -596,7 +605,7 @@
 
     document.getElementById('browse-menu-btn')?.addEventListener('click', () => {
         closeCart();
-        document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
+        goMenu();
     });
 
     /* ============================================
@@ -726,6 +735,20 @@
         { icon: '🏠', title: 'Delivered', desc: 'Enjoy your meal! Rate us on Google ⭐', delay: 38000 },
     ];
 
+    function buildOrderText(o) {
+        const a = o.address || {};
+        const t = o.totals || {};
+        const lines = (o.items || []).map(i => `- ${i.qty}x ${i.name} = Rs.${i.price * i.qty}`).join(String.fromCharCode(10));
+        return `NEW ORDER - CHICKEN DINNER
+Order ID: ${o.orderId}
+Mobile: +91 ${(o.user && o.user.phone) || ''}
+Address: ${a.street || ''}, ${a.area || ''} - ${a.pincode || ''}
+
+${lines}
+
+Total: Rs.${t.grandTotal || t.total} (Cash on Delivery)`;
+    }
+
     function populateInvoiceCard(orderData) {
         const addr = orderData.address;
         const totals = orderData.totals;
@@ -760,9 +783,18 @@
         populateInvoiceCard(orderData);
 
         const waBtn = document.getElementById('btn-whatsapp-resend');
-        if (waBtn && orderData.whatsappUrl) {
-            waBtn.onclick = () => window.open(orderData.whatsappUrl, '_blank');
+        const orderText = buildOrderText(orderData);
+        if (waBtn) {
+            const waUrl = orderData.whatsappUrl || `https://api.whatsapp.com/send?phone=${SHOP_WHATSAPP_NUMBER}&text=${encodeURIComponent(orderText)}`;
+            waBtn.onclick = () => window.open(waUrl, '_blank');
         }
+        const emailBtn = document.getElementById('btn-email-resend');
+        if (emailBtn) {
+            const subject = encodeURIComponent(`New Order #${orderData.orderId} - Chicken Dinner`);
+            emailBtn.onclick = () => window.open(`mailto:${SHOP_EMAIL}?subject=${subject}&body=${encodeURIComponent(orderText)}`, '_self');
+        }
+        const emailBadge = document.getElementById('status-email-badge');
+        if (emailBadge && orderData.emailDispatched === false) emailBadge.textContent = '📧 Email: use the button below';
 
         overlay.classList.add('open');
         document.body.classList.add('order-confirmed-active');
@@ -810,7 +842,7 @@
         document.getElementById('confirmation-overlay').classList.remove('open');
         document.body.classList.remove('order-confirmed-active');
         document.body.style.overflow = '';
-        document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
+        goMenu();
     });
 
     /* ============================================
@@ -923,352 +955,3 @@
     injectCartButtons();
 
 })();
-
-
-    /* ============================================
-       WHATSAPP AUTOMATIC MESSAGE DISPATCH
-    ============================================ */
-    function buildWhatsAppMessage(orderData) {
-        const addr = orderData.address;
-        const addrStr = `${addr.street}, ${addr.area} - ${addr.pincode}${addr.landmark ? ' (Near ' + addr.landmark + ')' : ''} [${(addr.type || 'home').toUpperCase()}]`;
-
-        const itemsText = orderData.items.map(i => `• ${i.qty}x ${i.name} — ₹${i.price * i.qty}`).join('\n');
-
-        const message = `🍗 *NEW ORDER RECEIVED - CHICKEN DINNER* 🍗
---------------------------------
-*Order ID:* ${orderData.orderId}
-*Date & Time:* ${orderData.timestamp}
-*Customer Mobile:* +91 ${orderData.user.phone}
-*Delivery Address:* ${addrStr}
-
-📋 *ITEMS ORDERED:*
-${itemsText}
-
---------------------------------
-*Items Subtotal:* ₹${orderData.totals.subtotal}
-${orderData.totals.discount > 0 ? `*Coupon Discount:* −₹${orderData.totals.discount}\n` : ''}*Delivery Fee (Static):* ₹${orderData.totals.deliveryFee}
-*GRAND TOTAL:* ₹${orderData.totals.total}
-*PAYMENT METHOD:* CASH ON DELIVERY (COD)
---------------------------------
-Please accept & start preparing this order! 🙏`;
-
-        return encodeURIComponent(message);
-    }
-
-    function sendWhatsAppOrder(orderData) {
-        const text = buildWhatsAppMessage(orderData);
-        const url = `https://api.whatsapp.com/send?phone=${SHOP_WHATSAPP_NUMBER}&text=${text}`;
-        window.open(url, '_blank');
-        showToast('WhatsApp order message launched!', '📱');
-    }
-
-    /* ============================================
-       SMTP CLIENT-SIDE EMAIL DISPATCHING
-    ============================================ */
-    function buildEmailHTMLInvoice(orderData) {
-        const addr = orderData.address;
-        const addrStr = `${addr.street}, ${addr.area} - ${addr.pincode}${addr.landmark ? ' (Near ' + addr.landmark + ')' : ''} [${(addr.type || 'home').toUpperCase()}]`;
-
-        const itemsRows = orderData.items.map(i => `
-            <tr>
-                <td style="padding:8px;border-bottom:1px solid #eee;">${i.name}</td>
-                <td style="padding:8px;border-bottom:1px solid #eee;text-align:center;">${i.qty}</td>
-                <td style="padding:8px;border-bottom:1px solid #eee;text-align:right;">₹${i.price}</td>
-                <td style="padding:8px;border-bottom:1px solid #eee;text-align:right;font-weight:bold;">₹${i.price * i.qty}</td>
-            </tr>
-        `).join('');
-
-        return `
-            <div style="font-family:sans-serif;max-width:600px;margin:0 auto;border:2px solid #f7931e;border-radius:16px;padding:24px;background:#fff;">
-                <h2 style="color:#e87a0c;margin-top:0;">🍗 CHICKEN DINNER MADURAI — NEW ORDER</h2>
-                <p style="color:#666;"><strong>Order ID:</strong> ${orderData.orderId} | <strong>Date:</strong> ${orderData.timestamp}</p>
-                <div style="background:#fff8f0;padding:12px;border-radius:8px;margin-bottom:16px;">
-                    <p style="margin:4px 0;"><strong>Customer Mobile:</strong> +91 ${orderData.user.phone}</p>
-                    <p style="margin:4px 0;"><strong>Delivery Address:</strong> ${addrStr}</p>
-                    <p style="margin:4px 0;"><strong>Payment Method:</strong> Cash on Delivery (COD)</p>
-                </div>
-                <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
-                    <thead>
-                        <tr style="background:#ffe0c0;">
-                            <th style="padding:8px;text-align:left;">Item</th>
-                            <th style="padding:8px;text-align:center;">Qty</th>
-                            <th style="padding:8px;text-align:right;">Rate</th>
-                            <th style="padding:8px;text-align:right;">Total</th>
-                        </tr>
-                    </thead>
-                    <tbody>${itemsRows}</tbody>
-                </table>
-                <div style="background:#fdf2e9;padding:12px;border-radius:8px;text-align:right;">
-                    <p style="margin:4px 0;">Subtotal: ₹${orderData.totals.subtotal}</p>
-                    ${orderData.totals.discount > 0 ? `<p style="margin:4px 0;color:#15803d;">Discount: −₹${orderData.totals.discount}</p>` : ''}
-                    <p style="margin:4px 0;">Delivery Fee (Static): ₹${orderData.totals.deliveryFee}</p>
-                    <h3 style="margin:8px 0 0 0;color:#111;">Grand Total: ₹${orderData.totals.total} (Cash on Delivery)</h3>
-                </div>
-            </div>
-        `;
-    }
-
-    function sendEmailInvoice(orderData) {
-        // Mailto fallback link setup for 1-click email send
-        const subject = encodeURIComponent(`New Order #${orderData.orderId} - Chicken Dinner`);
-        const bodyText = encodeURIComponent(`Order ID: ${orderData.orderId}\nCustomer Mobile: +91 ${orderData.user.phone}\nTotal: ₹${orderData.totals.total} (Cash on Delivery)\nAddress: ${orderData.address.street}, ${orderData.address.area}\nItems: ${orderData.items.map(i => i.qty + 'x ' + i.name).join(', ')}`);
-        const mailtoUrl = `mailto:${SHOP_OWNER_EMAIL}?subject=${subject}&body=${bodyText}`;
-
-        const emailBtn = document.getElementById('btn-email-resend');
-        if (emailBtn) {
-            emailBtn.onclick = () => window.open(mailtoUrl, '_blank');
-        }
-
-        // Attempt SmtpJS dispatch if window.Email is loaded
-        if (window.Email && typeof window.Email.send === 'function') {
-            try {
-                window.Email.send({
-                    SecureToken: "DEMO_SMTP_TOKEN", // Configure SmtpJS token if desired
-                    To: SHOP_OWNER_EMAIL,
-                    From: "orders@chickendinner.com",
-                    Subject: `New Cash Order #${orderData.orderId} from +91 ${orderData.user.phone}`,
-                    Body: buildEmailHTMLInvoice(orderData)
-                }).then(() => {
-                    const badge = document.getElementById('status-email-badge');
-                    if (badge) badge.textContent = '📧 Email Invoice Sent ✓';
-                }).catch(() => {});
-            } catch (err) {}
-        }
-    }
-
-    /* ============================================
-       ORDER CONFIRMATION & INVOICE POPULATION
-    ============================================ */
-    const TRACKING_STEPS_DATA = [
-        { icon: '✅', title: 'Order Confirmed', desc: 'We received your order', delay: 0 },
-        { icon: '👨‍🍳', title: 'Preparing Your Food', desc: 'Our chefs are cooking your meal', delay: 8000 },
-        { icon: '🛵', title: 'Out for Delivery', desc: 'Your order is on the way!', delay: 20000 },
-        { icon: '🏠', title: 'Delivered', desc: 'Enjoy your meal! Rate us on Google ⭐', delay: 38000 },
-    ];
-
-    function populateInvoiceCard(orderData) {
-        const addr = orderData.address;
-        document.getElementById('inv-order-id').textContent = orderData.orderId;
-        document.getElementById('inv-date-time').textContent = orderData.timestamp;
-        document.getElementById('inv-customer-phone').textContent = '+91 ' + orderData.user.phone;
-        document.getElementById('inv-delivery-address').textContent = `${addr.street}, ${addr.area} - ${addr.pincode}${addr.landmark ? ' (Landmark: ' + addr.landmark + ')' : ''} [${(addr.type || 'home').toUpperCase()}]`;
-
-        const tbody = document.getElementById('inv-items-tbody');
-        tbody.innerHTML = orderData.items.map(item => `
-            <tr>
-                <td style="font-weight:600;color:var(--text-dark);">${item.name}</td>
-                <td style="text-align:center;font-weight:700;">${item.qty}</td>
-                <td style="text-align:right;">${formatINR(item.price)}</td>
-                <td style="text-align:right;font-weight:800;color:var(--orange-700);">${formatINR(item.price * item.qty)}</td>
-            </tr>
-        `).join('');
-
-        document.getElementById('inv-subtotal').textContent = formatINR(orderData.totals.subtotal);
-        document.getElementById('inv-discount-row').style.display = orderData.totals.discount > 0 ? 'flex' : 'none';
-        document.getElementById('inv-discount').textContent = '−' + formatINR(orderData.totals.discount);
-        document.getElementById('inv-delivery').textContent = formatINR(orderData.totals.deliveryFee);
-        document.getElementById('inv-grand-total').textContent = formatINR(orderData.totals.total);
-    }
-
-    function showConfirmation(orderData) {
-        const overlay = document.getElementById('confirmation-overlay');
-        const agent = DELIVERY_AGENTS[Math.floor(Math.random() * DELIVERY_AGENTS.length)];
-        document.getElementById('confirm-agent-name').textContent = agent;
-
-        // Populate Invoice Card
-        populateInvoiceCard(orderData);
-
-        // Bind WhatsApp Resend Button
-        const waBtn = document.getElementById('btn-whatsapp-resend');
-        if (waBtn) {
-            waBtn.onclick = () => sendWhatsAppOrder(orderData);
-        }
-
-        overlay.classList.add('open');
-        document.body.classList.add('order-confirmed-active');
-
-        // Reset and animate tracking steps
-        const stepsEl = document.getElementById('tracking-steps-list');
-        stepsEl.innerHTML = '';
-        TRACKING_STEPS_DATA.forEach((step, idx) => {
-            const el = document.createElement('div');
-            el.className = 'tracking-step' + (idx === 0 ? ' active' : ' pending');
-            el.id = 'track-step-' + idx;
-            el.innerHTML = `
-                <div class="step-icon">${step.icon}</div>
-                <div class="step-text">
-                    <h5>${step.title}</h5>
-                    <p>${step.desc}</p>
-                    ${idx === 0 ? '<span class="step-time">Just now</span>' : ''}
-                </div>
-            `;
-            stepsEl.appendChild(el);
-        });
-
-        // Progress steps with delays
-        TRACKING_STEPS_DATA.forEach((step, idx) => {
-            if (idx === 0) return;
-            setTimeout(() => {
-                const prev = document.getElementById('track-step-' + (idx - 1));
-                const cur = document.getElementById('track-step-' + idx);
-                if (prev) { prev.classList.remove('active'); prev.classList.add('done'); }
-                if (cur) {
-                    cur.classList.remove('pending');
-                    cur.classList.add(idx === TRACKING_STEPS_DATA.length - 1 ? 'done' : 'active');
-                    cur.querySelector('.step-text').insertAdjacentHTML('beforeend', `<span class="step-time">Just updated</span>`);
-                }
-            }, step.delay);
-        });
-    }
-
-    document.getElementById('close-confirmation-btn')?.addEventListener('click', () => {
-        document.getElementById('confirmation-overlay').classList.remove('open');
-        document.body.classList.remove('order-confirmed-active');
-        document.body.style.overflow = '';
-        showToast('Thank you for ordering! 🙏', '🍗');
-    });
-
-    document.getElementById('order-again-btn')?.addEventListener('click', () => {
-        document.getElementById('confirmation-overlay').classList.remove('open');
-        document.body.classList.remove('order-confirmed-active');
-        document.body.style.overflow = '';
-        document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
-    });
-
-    /* ============================================
-       HERO ORDER NOW BUTTON
-    ============================================ */
-    document.getElementById('hero-order-now-btn')?.addEventListener('click', () => {
-        if (!STATE.user) { openLogin('location'); return; }
-        if (!STATE.address) { openLocationModal(); return; }
-        openCart();
-    });
-
-    /* ============================================
-       NAV UI UPDATE
-    ============================================ */
-    function updateNavUserUI() {
-        const loginBtn = document.getElementById('nav-login-btn');
-        const userPill = document.getElementById('nav-user-pill');
-        const phoneDisplay = document.getElementById('nav-user-phone');
-        if (STATE.user) {
-            loginBtn && (loginBtn.style.display = 'none');
-            userPill && (userPill.style.display = 'flex');
-            if (phoneDisplay) phoneDisplay.textContent = '+91 ' + STATE.user.phone;
-        } else {
-            loginBtn && (loginBtn.style.display = '');
-            userPill && (userPill.style.display = 'none');
-        }
-    }
-
-    document.getElementById('nav-login-btn')?.addEventListener('click', () => openLogin(null));
-    document.getElementById('nav-user-pill')?.addEventListener('click', () => {
-        if (confirm('Log out from Chicken Dinner?')) {
-            STATE.user = null;
-            STATE.address = null;
-            STATE.cart = [];
-            STATE.coupon = null;
-            localStorage.removeItem('cd_user');
-            localStorage.removeItem('cd_address');
-            localStorage.removeItem('cd_cart');
-            localStorage.removeItem('cd_coupon');
-            updateNavUserUI();
-            updateCartCountUI();
-            showToast('Logged out successfully', '👋');
-        }
-    });
-
-    /* ============================================
-       EXPOSE TO GLOBAL (for inline onclick handlers)
-    ============================================ */
-    window.CDOrder = {
-        addToCart,
-        removeFromCart,
-        changeQty,
-        openLogin,
-        openCart,
-    };
-
-    /* ============================================
-       AUTO-INJECT ADD TO CART BUTTONS
-    ============================================ */
-    function injectCartButtons() {
-        // Map category icons by inspecting menu-cat-float or cat-card-avatar near each menu-category
-        const CATEGORY_EMOJI_MAP = {
-            'burger': '🍔', 'fried': '🍗', 'chicken': '🍗', 'shawarma': '🌯',
-            'pizza': '🍕', 'rice': '🍚', 'pasta': '🍝', 'snack': '🍟',
-            'fries': '🍟', 'drink': '🥤', 'mojito': '🍹', 'juice': '🥤',
-            'bucket': '🪣', 'combo': '🍱', 'grilled': '🔥', 'desert': '🍮',
-            'dessert': '🍮', 'ice': '🍦', 'soup': '🍲', 'roll': '🌯',
-        };
-
-        document.querySelectorAll('.menu-item').forEach((item, idx) => {
-            // Skip if already has a cart btn
-            if (item.querySelector('.add-to-cart-btn')) return;
-
-            const nameEl = item.querySelector('.menu-item-name');
-            const priceEl = item.querySelector('.menu-item-price');
-            if (!nameEl || !priceEl) return;
-
-            const name = nameEl.textContent.replace(/[🔥⭐🌶️🍃]/g, '').trim();
-            const priceText = priceEl.textContent.replace(/[^\d]/g, '');
-            const price = parseInt(priceText) || 100;
-
-            // Determine emoji
-            const nameLower = name.toLowerCase();
-            let emoji = '🍽️';
-            for (const [key, val] of Object.entries(CATEGORY_EMOJI_MAP)) {
-                if (nameLower.includes(key)) { emoji = val; break; }
-            }
-            // Also check parent category icon
-            const catEl = item.closest('.menu-category');
-            if (catEl) {
-                const catFloat = catEl.querySelector('.menu-cat-float');
-                if (catFloat) emoji = catFloat.textContent.trim() || emoji;
-            }
-
-            const id = 'item_' + idx + '_' + name.replace(/\s+/g,'_').toLowerCase().slice(0,20);
-
-            const btn = document.createElement('button');
-            btn.className = 'add-to-cart-btn';
-            btn.dataset.id = id;
-            btn.dataset.name = name;
-            btn.dataset.price = price;
-            btn.dataset.emoji = emoji;
-            btn.textContent = '+ Add';
-
-            // Insert into .menu-item-right
-            const right = item.querySelector('.menu-item-right');
-            if (right) {
-                right.style.flexWrap = 'wrap';
-                right.style.gap = '6px';
-                right.appendChild(btn);
-            }
-        });
-    }
-
-    /* ============================================
-       INIT
-    ============================================ */
-    updateNavUserUI();
-    updateCartCountUI();
-    renderCart();
-    initOfferSlider();
-    initCouponCards();
-    injectCartButtons();
-
-    // Also fix the "Location Chicken" text remnant in h3
-    document.querySelectorAll('.menu-cat-header h3').forEach(h => {
-        if (h.textContent.includes('Location Chicken')) {
-            h.textContent = h.textContent.replace('Location Chicken', 'Chicken Dinner');
-        }
-    });
-    // Fix any leftover "Location Chicken" in menu-item-name
-    document.querySelectorAll('.menu-item-name').forEach(el => {
-        if (el.innerHTML.includes('Location Chicken')) {
-            el.innerHTML = el.innerHTML.replace(/Location Chicken/g, 'Chicken Dinner');
-        }
-    });
-
-})();
-

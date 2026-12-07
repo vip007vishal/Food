@@ -11,8 +11,9 @@ This project is completely separated into a **Decoupled Frontend Client** (`fron
 c:\Users\Vishal\Food\
 ├── frontend/                     <-- Pure Static Web Application (For Hostinger public_html)
 │   ├── index.html                <-- Main website HTML
-│   ├── order.css                 <-- Luxury styling & animations
-│   ├── order.js                  <-- Client REST API controller
+│   ├── cd.css / cd.js            <-- Design system + GSAP / Lenis / Three.js motion layer
+│   ├── order.css                 <-- Cart, login, address, payment & invoice overlays
+│   ├── order.js                  <-- Client REST API controller (ordering logic)
 │   ├── config.js                 <-- ⚙️ Hostinger API Target URL config
 │   ├── .htaccess                 <-- Apache CORS & caching header rules
 │   └── [images...]               <-- All media assets (pizza.png, burger.jpg, etc.)
@@ -40,11 +41,12 @@ c:\Users\Vishal\Food\
 3. Open the `public_html` directory.
 4. Upload **ALL contents of the `frontend/` folder** directly into `public_html`:
    - `index.html`
+   - `cd.css`, `cd.js`
    - `order.css`
    - `order.js`
    - `config.js`
    - `.htaccess`
-   - All image files (`pizza.png`, `burger.jpg`, `grill.jpg`, etc.)
+   - All image files (`*.webp` are the ones the site uses; the `.jpg`/`.png` originals are kept as source)
 
 ---
 
@@ -105,3 +107,19 @@ window.APP_CONFIG = {
    - Order stored permanently in `backend/data/db.json`.
    - Pre-formatted WhatsApp order message opens automatically.
    - Invoice email dispatched to shop owner via Nodemailer.
+
+
+---
+
+## 🔁 GitHub Pages vs. `frontend/`
+
+GitHub Pages serves the **repository root** (`https://vip007vishal.github.io/Food/`), while Hostinger gets the `frontend/` folder.
+`frontend/` is the canonical source. After editing, re-sync the root copy so both deployments are identical:
+
+```bash
+for f in index.html order.css order.js cd.css cd.js config.js; do cp frontend/$f $f; done
+cp frontend/*.webp .
+```
+
+`config.js` → set `PRODUCTION_API_BASE` to your live backend URL (e.g. `https://api.yourdomain.com`) in **both** copies.
+Until it is set, the production site calls same-origin `/api/...` and, if no backend answers, `order.js` falls back to its local demo flow.
