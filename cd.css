@@ -760,7 +760,7 @@ html.static-hero .intro { margin-top: 0; box-shadow: none; border-radius: 0; }
 .rev-prog { flex: 1 1 120px; max-width: 360px; height: 2px; background: rgba(249, 245, 239, .16); border-radius: 2px; overflow: hidden; align-self: center; }
 .rev-prog i { display: block; height: 100%; background: var(--flame); transform: scaleX(.12); transform-origin: 0 50%; }
 .rev { transition: transform .5s var(--ease), box-shadow .4s; }
-@media (hover: hover) { .rev:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px rgba(243, 107, 43, .6); } }
+@media (hover: hover) { .rev:hover { box-shadow: inset 0 0 0 1px rgba(243, 107, 43, .6); } }
 
 /* menu: cursor-following dish preview (fine pointers only) */
 .menu-preview { position: fixed; left: 0; top: 0; z-index: 9000; width: 190px; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; pointer-events: none; opacity: 0; transform: translate3d(-999px, -999px, 0) scale(.85); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6); transition: opacity .25s; }
@@ -789,3 +789,59 @@ html.static-hero .intro { margin-top: 0; box-shadow: none; border-radius: 0; }
 }
 
 @media (max-width: 960px) { .tickets { max-width: 680px; margin-inline: auto; } }
+
+
+/* =====================================================================
+   v3 · motion system additions
+   ===================================================================== */
+.sig-cam { position: absolute; inset: 0; will-change: transform; }
+.sig-fig { overflow: hidden; }
+.sig-iris { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+.sig-fig::after, .about-img-a::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .5s; background: radial-gradient(260px circle at var(--px, 50%) var(--py, 40%), rgba(255, 210, 150, .26), transparent 70%); mix-blend-mode: soft-light; }
+@media (hover: hover) { .sig-fig:hover::after, .about-img-a:hover::after { opacity: 1; } }
+.sig-item { isolation: isolate; }
+.sig-glow { position: absolute; inset: -22% -12%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side at var(--gx, 30%) 50%, var(--gc, rgba(243, 107, 43, .22)), transparent 78%); }
+
+.ribbon { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+#signature > .wrap { position: relative; z-index: 2; }
+#signature { overflow: hidden; }
+
+.travel { font-family: var(--ff-display); text-transform: uppercase; white-space: nowrap; line-height: 1.05; font-size: clamp(5rem, 17vw, 17rem); margin: clamp(40px, 6vw, 90px) 0 0; --fill: 0%; color: transparent; -webkit-text-stroke: 1.5px rgba(249, 245, 239, .38); background: linear-gradient(90deg, var(--flame) var(--fill), transparent var(--fill)); -webkit-background-clip: text; background-clip: text; will-change: transform; user-select: none; }
+.travel i { font-style: normal; -webkit-text-stroke: 0; color: var(--flame); display: inline-block; padding: 0 .12em; -webkit-text-fill-color: var(--flame); }
+.travel--sm { font-size: clamp(3.4rem, 10vw, 10rem); margin: 0 0 clamp(26px, 4vw, 54px); }
+.reviews, .visit-grid { position: relative; }
+
+.draw-rule { position: absolute; left: 0; top: -7px; width: 100%; height: 14px; overflow: visible; pointer-events: none; }
+.draw-rule path { fill: none; stroke: var(--flame); stroke-width: 2; stroke-linecap: round; }
+.intro-side .stats { position: relative; border-top-color: transparent; }
+
+.lit { background-image: radial-gradient(620px circle at var(--lx, 50%) var(--ly, 20%), rgba(243, 107, 43, calc(var(--li, 0) * .14)), transparent 70%); }
+
+.marquee-group span { letter-spacing: var(--ls, 0); }
+.marquee--flame .marquee-group span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+
+.ticket.is-applied .ticket-code { background: var(--ink); color: var(--cream); border-style: solid; transition: background .3s, color .3s; }
+.ticket-code { transition: background .4s, color .4s; }
+
+.has-ind .menu-filter-bar { position: relative; }
+.has-ind .menu-tab { position: relative; z-index: 1; transition: color .3s; }
+.has-ind .menu-tab.active { background: transparent; }
+.tab-ind { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 999px; background: var(--ink); pointer-events: none; }
+
+.rev { scale: calc(.94 + var(--k, 0) * .06); transform-origin: 50% 60%; transition: box-shadow .4s, background .4s; }
+.rev.is-active { box-shadow: inset 0 0 0 1px rgba(243, 107, 43, .55), 0 30px 60px -30px rgba(243, 107, 43, .35); }
+.rev-track { cursor: grab; }
+.rev-track.is-drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.rev-track.is-drag .rev { pointer-events: none; }
+
+.route { position: absolute; left: 0; top: -8px; width: 100%; height: 72%; z-index: 3; pointer-events: none; overflow: visible; }
+.route path { fill: none; stroke: var(--flame); stroke-width: 2; stroke-linecap: round; }
+.route-pin { position: absolute; z-index: 4; left: 78%; top: calc(72% * .30 - 8px); width: 22px; height: 22px; margin: -22px 0 0 -11px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--flame); box-shadow: 0 0 0 5px rgba(243, 107, 43, .25); pointer-events: none; }
+.route-pin::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--ink); }
+@media (max-width: 960px) { .route, .route-pin { display: none; } }
+@media (prefers-reduced-motion: reduce) { .route-pin, .travel { display: none; } .rev { scale: 1; } }
+html.static-hero .route-pin, html.static-hero .travel { display: none; }
+html.static-hero .rev { scale: 1; }
+@media (max-width: 960px) { .travel { font-size: clamp(3.6rem, 18vw, 8rem); } .rev { scale: 1; } .rev.is-active { box-shadow: inset 0 0 0 1px rgba(243, 107, 43, .45); } }
+
+.reviews { overflow-x: clip; }
