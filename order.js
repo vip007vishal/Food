@@ -910,7 +910,9 @@ Total: Rs.${t.grandTotal || t.total} (Cash on Delivery)`;
             const priceEl = item.querySelector('.menu-item-price');
             if (!nameEl || !priceEl) return;
 
-            const name = nameEl.textContent.replace(/[🔥⭐🌶️🍃]/g, '').trim();
+            /* the dish's own data attributes are canonical (clean name without the badge text, stable id), so a dish
+               is the same cart product wherever it is rendered; older markup falls back to the visible text */
+            const name = (item.dataset.name || nameEl.textContent).replace(/[🔥⭐🌶️🍃]/g, '').trim();
             const priceText = priceEl.textContent.replace(/[^\d]/g, '');
             const price = parseInt(priceText) || 100;
 
@@ -925,7 +927,7 @@ Total: Rs.${t.grandTotal || t.total} (Cash on Delivery)`;
                 if (catFloat) emoji = catFloat.textContent.trim() || emoji;
             }
 
-            const id = 'item_' + idx + '_' + name.replace(/\s+/g,'_').toLowerCase().slice(0,20);
+            const id = item.dataset.dish ? 'dish_' + item.dataset.dish : 'item_' + idx + '_' + name.replace(/\s+/g,'_').toLowerCase().slice(0,20);
 
             const btn = document.createElement('button');
             btn.className = 'add-to-cart-btn';

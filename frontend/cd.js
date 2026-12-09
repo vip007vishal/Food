@@ -241,112 +241,247 @@
     }
 
     /* ==================================================================
-       2 · MENU (category switching, search, banners)
+       2 Â· MENU â€” THE KITCHEN INDEX
+       One catalogue (every dish exists once in the DOM, so a dish has one identity in the cart),
+       filtered by chapter + search. DISH_IMAGES is the single dish â†’ photograph mapping.
        ================================================================== */
-    var BANNERS = {
-        'menu-burger': ['burger.webp', '50% 40%', 'Stacked tall.'],
-        'menu-chicken': ['grill.webp', '50% 78%', 'Crisp outside, juicy inside.'],
-        'menu-bucket': ['grill.webp', '50% 28%', 'Made for sharing.'],
-        'menu-shawarma': ['shawarma.webp', '40% 62%', 'Rolled to order.'],
-        'menu-pizza': ['pizzas.webp', '50% 50%', 'Fresh from the oven.'],
-        'menu-rice': ['pasta.webp', '50% 45%', 'Comfort in a bowl.'],
-        'menu-snacks': ['fries.webp', '50% 40%', 'Crunch on the side.'],
-        'menu-drinks': ['mojito.webp', '60% 40%', 'Cool down.']
+    var DISH_IMAGES = {
+        'chicken-dinner-filled-burger': ['menu-images/chicken-dinner-filled-burger.webp', 'menu-images/thumb/chicken-dinner-filled-burger.webp', '50% 50%'],
+        'classic-chicken-burger': ['menu-images/classic-chicken-burger.webp', 'menu-images/thumb/classic-chicken-burger.webp', '50% 50%'],
+        'classic-grilled-chicken-burger': ['menu-images/classic-grilled-chicken-burger.webp', 'menu-images/thumb/classic-grilled-chicken-burger.webp', '50% 50%'],
+        'juicy-cheesy-stuffed-burger': ['menu-images/juicy-cheesy-stuffed-burger.webp', 'menu-images/thumb/juicy-cheesy-stuffed-burger.webp', '50% 50%'],
+        'sky-storm-tnt-burger': ['menu-images/sky-storm-tnt-burger.webp', 'menu-images/thumb/sky-storm-tnt-burger.webp', '50% 50%'],
+        'sky-scraper-burger': ['menu-images/sky-scraper-burger.webp', 'menu-images/thumb/sky-scraper-burger.webp', '50% 50%'],
+        'double-town-chicken-burger': ['menu-images/double-town-chicken-burger.webp', 'menu-images/thumb/double-town-chicken-burger.webp', '50% 50%'],
+        'fried-chicken-1pc': ['menu-images/fried-chicken-1pc.webp', 'menu-images/thumb/fried-chicken-1pc.webp', '50% 50%'],
+        'fried-chicken-2pc': ['menu-images/fried-chicken-2pc.webp', 'menu-images/thumb/fried-chicken-2pc.webp', '50% 50%'],
+        'fried-chicken-3pc': ['menu-images/fried-chicken-3pc.webp', 'menu-images/thumb/fried-chicken-3pc.webp', '50% 50%'],
+        'fried-chicken-4pc': ['menu-images/fried-chicken-4pc.webp', 'menu-images/thumb/fried-chicken-4pc.webp', '50% 50%'],
+        'fried-chicken-5pc': ['menu-images/fried-chicken-5pc.webp', 'menu-images/thumb/fried-chicken-5pc.webp', '50% 50%'],
+        'crispy-chicken-strips': ['menu-images/crispy-chicken-strips.webp', 'menu-images/thumb/crispy-chicken-strips.webp', '50% 50%'],
+        'fried-chicken-8pc-mayo': ['menu-images/fried-chicken-8pc-mayo.webp', 'menu-images/thumb/fried-chicken-8pc-mayo.webp', '50% 50%'],
+        'fried-chicken-bucket': ['menu-images/fried-chicken-bucket.webp', 'menu-images/thumb/fried-chicken-bucket.webp', '50% 50%'],
+        'mega-combo': ['menu-images/mega-combo.webp', 'menu-images/thumb/mega-combo.webp', '50% 50%'],
+        'grilled-chicken-pepsi-half': ['menu-images/grilled-chicken-pepsi-half.webp', 'menu-images/thumb/grilled-chicken-pepsi-half.webp', '50% 50%'],
+        'grilled-chicken-pepsi-full': ['menu-images/grilled-chicken-pepsi-full.webp', 'menu-images/thumb/grilled-chicken-pepsi-full.webp', '50% 50%'],
+        'veg-shawarma': ['menu-images/veg-shawarma.webp', 'menu-images/thumb/veg-shawarma.webp', '50% 50%'],
+        'chicken-shawarma': ['menu-images/chicken-shawarma.webp', 'menu-images/thumb/chicken-shawarma.webp', '50% 50%'],
+        'crispy-chicken-shawarma': ['menu-images/crispy-chicken-shawarma.webp', 'menu-images/thumb/crispy-chicken-shawarma.webp', '50% 50%'],
+        'peri-peri-chicken-shawarma': ['menu-images/peri-peri-chicken-shawarma.webp', 'menu-images/thumb/peri-peri-chicken-shawarma.webp', '50% 50%'],
+        'bbq-chicken-shawarma': ['menu-images/bbq-chicken-shawarma.webp', 'menu-images/thumb/bbq-chicken-shawarma.webp', '50% 50%'],
+        'veg-schezwan-rice': ['menu-images/veg-schezwan-rice.webp', 'menu-images/thumb/veg-schezwan-rice.webp', '50% 50%'],
+        'chicken-dinner-schezwan-rice': ['menu-images/chicken-dinner-schezwan-rice.webp', 'menu-images/thumb/chicken-dinner-schezwan-rice.webp', '50% 50%'],
+        'chicken-dinner-special-rice': ['menu-images/chicken-dinner-special-rice.webp', 'menu-images/thumb/chicken-dinner-special-rice.webp', '50% 50%'],
+        'grilled-chicken-rice': ['menu-images/grilled-chicken-rice.webp', 'menu-images/thumb/grilled-chicken-rice.webp', '50% 50%'],
+        'veg-schezwan-quesadilla': ['menu-images/veg-schezwan-quesadilla.webp', 'menu-images/thumb/veg-schezwan-quesadilla.webp', '50% 50%'],
+        'grilled-paneer-wrap': ['menu-images/grilled-paneer-wrap.webp', 'menu-images/thumb/grilled-paneer-wrap.webp', '50% 50%'],
+        'grilled-chicken-wrap': ['menu-images/grilled-chicken-wrap.webp', 'menu-images/thumb/grilled-chicken-wrap.webp', '50% 50%'],
+        'creamy-chicken-wrap': ['menu-images/creamy-chicken-wrap.webp', 'menu-images/thumb/creamy-chicken-wrap.webp', '50% 50%'],
+        'chicken-quesadilla': ['menu-images/chicken-quesadilla.webp', 'menu-images/thumb/chicken-quesadilla.webp', '50% 50%'],
+        'peri-peri-chicken-pizza': ['menu-images/peri-peri-chicken-pizza.webp', 'menu-images/thumb/peri-peri-chicken-pizza.webp', '50% 50%'],
+        'chicken-mexicana-pizza': ['menu-images/chicken-mexicana-pizza.webp', 'menu-images/thumb/chicken-mexicana-pizza.webp', '50% 50%'],
+        'bbq-chicken-pizza': ['menu-images/bbq-chicken-pizza.webp', 'menu-images/thumb/bbq-chicken-pizza.webp', '50% 50%'],
+        'classic-bbq-chicken-pizza': ['menu-images/classic-bbq-chicken-pizza.webp', 'menu-images/thumb/classic-bbq-chicken-pizza.webp', '50% 50%'],
+        'cottage-cheese-pizza': ['menu-images/cottage-cheese-pizza.webp', 'menu-images/thumb/cottage-cheese-pizza.webp', '50% 50%'],
+        'margherita-pizza': ['menu-images/margherita-pizza.webp', 'menu-images/thumb/margherita-pizza.webp', '50% 50%'],
+        'cheese-pizza': ['menu-images/cheese-pizza.webp', 'menu-images/thumb/cheese-pizza.webp', '50% 50%'],
+        'corn-pizza': ['menu-images/corn-pizza.webp', 'menu-images/thumb/corn-pizza.webp', '50% 50%'],
+        'classic-maggi': ['menu-images/classic-maggi.webp', 'menu-images/thumb/classic-maggi.webp', '50% 50%'],
+        'maggi-with-cheese': ['menu-images/maggi-with-cheese.webp', 'menu-images/thumb/maggi-with-cheese.webp', '50% 50%'],
+        'egg-maggi': ['menu-images/egg-maggi.webp', 'menu-images/thumb/egg-maggi.webp', '50% 50%'],
+        'chicken-cheese-maggi': ['menu-images/chicken-cheese-maggi.webp', 'menu-images/thumb/chicken-cheese-maggi.webp', '50% 50%'],
+        'chicken-alfredo': ['menu-images/chicken-alfredo.webp', 'menu-images/thumb/chicken-alfredo.webp', '50% 50%'],
+        'white-sauce-pasta': ['menu-images/white-sauce-pasta.webp', 'menu-images/thumb/white-sauce-pasta.webp', '50% 50%'],
+        'french-fries': ['menu-images/french-fries.webp', 'menu-images/thumb/french-fries.webp', '50% 50%'],
+        'hot-spicy-french-fries': ['menu-images/hot-spicy-french-fries.webp', 'menu-images/thumb/hot-spicy-french-fries.webp', '50% 50%'],
+        'loaded-baba-fries': ['menu-images/loaded-baba-fries.webp', 'menu-images/thumb/loaded-baba-fries.webp', '50% 50%'],
+        'chicken-popcorn': ['menu-images/chicken-popcorn.webp', 'menu-images/thumb/chicken-popcorn.webp', '50% 50%'],
+        'hot-crispy-wings': ['menu-images/hot-crispy-wings.webp', 'menu-images/thumb/hot-crispy-wings.webp', '50% 50%'],
+        'mint-mojito': ['menu-images/mint-mojito.webp', 'menu-images/thumb/mint-mojito.webp', '50% 50%'],
+        'blue-angel': ['menu-images/blue-angel.webp', 'menu-images/thumb/blue-angel.webp', '50% 50%'],
+        'vanilla-shake': ['menu-images/vanilla-shake.webp', 'menu-images/thumb/vanilla-shake.webp', '50% 50%'],
+        'rose-milk-shake': ['menu-images/rose-milk-shake.webp', 'menu-images/thumb/rose-milk-shake.webp', '50% 50%']
     };
+    var kx = { cat: 'all', q: '', cur: null, shown: '', items: [], cats: [], tabs: [], stage: null, built: false };
     var menuRefreshT;
-    function activateMenuTab(id, fromLink) {
-        var $tab = $('.menu-tab[data-target="' + id + '"]');
-        if (!$tab.length) return;
-        var $new = $('#' + id), $old = $('.menu-section-block.active');
-        $('.menu-tab').removeClass('active').attr('aria-pressed', 'false');
-        $tab.addClass('active').attr('aria-pressed', 'true');
-        var bar = document.getElementById('menu-tabs');
-        if (bar) bar.scrollTo({ left: $tab[0].offsetLeft - (bar.clientWidth - $tab[0].offsetWidth) / 2, behavior: 'smooth' });
-        if ($old[0] === $new[0]) return;
-        $old.removeClass('active'); $new.addClass('active');
-        $('#menu-empty').hide();
-        if (id !== 'menu-all' || !$('#menu-search-input').val()) { $('#menu-all .is-hidden').removeClass('is-hidden'); }
-        if (!fromLink) {
-            var top = document.getElementById('menu-body').getBoundingClientRect().top;
-            if (top < 140) scrollToTarget(document.getElementById('menu-nav'), { offset: -80, duration: 1 });
-        }
-        moveInd(true);
-        if (window.gsap && motion) {
-            gsap.fromTo($new.find('.menu-item-price'), { x: 16, opacity: 0 }, { x: 0, opacity: 1, duration: .7, ease: 'power3.out', stagger: { each: .012, amount: .5 }, delay: .1, clearProps: 'transform,opacity' });
-            var bn = $new.find('.menu-banner')[0];
-            if (bn) gsap.fromTo(bn, { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expo.inOut', clearProps: 'clipPath' });
-            gsap.fromTo($new.find('.menu-cat-header, .menu-item'), { y: 18, opacity: 0 },
-                { y: 0, opacity: 1, duration: .5, ease: 'power3.out', stagger: { each: .012, amount: .45 }, clearProps: 'transform,opacity', overwrite: 'auto' });
-            var img = $new.find('.menu-banner img')[0];
-            if (img) gsap.fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.4, ease: 'power3.out' });
-        }
-        clearTimeout(menuRefreshT);
-        menuRefreshT = setTimeout(function () { if (hasGSAP) ScrollTrigger.refresh(); }, 700);
-    }
-    function bannerFor($it) {
-        var t = ($it.closest('.menu-category').find('.menu-cat-header').first().text() || '').toLowerCase(), id = $it.closest('.menu-section-block').attr('id');
-        var k = /burger/.test(t) ? 'menu-burger' : /bucket|grill/.test(t) ? 'menu-bucket' : /chicken/.test(t) ? 'menu-chicken' : /shawarma|roll/.test(t) ? 'menu-shawarma' : /pizza/.test(t) ? 'menu-pizza' : /rice|pasta|bowl|noodle/.test(t) ? 'menu-rice' : /fries|snack|side|nugget/.test(t) ? 'menu-snacks' : /drink|mojito|shake|juice|soda|beverage/.test(t) ? 'menu-drinks' : id;
-        return BANNERS[k];
-    }
-    function initMenuPreview() {
-        if (!motion || !finePointer || !window.gsap) return;
-        var box = $('<div class="menu-preview" aria-hidden="true"><img alt=""></div>').appendTo('body')[0], im = box.querySelector('img');
-        var qx = gsap.quickTo(box, 'x', { duration: .7, ease: 'power3' }), qy = gsap.quickTo(box, 'y', { duration: .7, ease: 'power3' }), qr = gsap.quickTo(box, 'rotation', { duration: .9, ease: 'power3' }), lx = 0;
-        var cur = '';
-        var pick = bannerFor;
-        $(document).on('mouseenter', '.menu-item:not(.pick)', function () {
-            var b = pick($(this)); if (!b) return;
-            if (cur !== b[0]) { im.src = b[0]; cur = b[0]; }
-            im.style.objectPosition = b[1];
-            box.classList.add('on'); gsap.to(box, { scale: 1, duration: .6, ease: 'expo.out', overwrite: 'auto' });
-        }).on('mouseleave', '.menu-item:not(.pick)', function () { box.classList.remove('on'); gsap.to(box, { scale: .85, duration: .3, overwrite: 'auto' }); })
-            .on('pointermove', '.menu-item:not(.pick)', function (e) { qx(e.clientX + 70); qy(e.clientY - 250); qr(Math.max(-9, Math.min(9, (e.clientX - lx) * .5))); lx = e.clientX; });
-    }
-    function moveInd(animate) {
-        var bar = document.getElementById('menu-tabs'), $a = $('.menu-tab.active');
-        if (!bar || !$a.length || !window.gsap || !motion) return;
-        var ind = bar.querySelector('.tab-ind');
-        if (!ind) { ind = document.createElement('span'); ind.className = 'tab-ind'; ind.setAttribute('aria-hidden', 'true'); bar.insertBefore(ind, bar.firstChild); bar.classList.add('has-ind'); document.documentElement.classList.add('has-ind'); animate = false; }
-        var a = $a[0], to = { x: a.offsetLeft, y: a.offsetTop, width: a.offsetWidth, height: a.offsetHeight };
-        if (animate) gsap.to(ind, Object.assign({ duration: .7, ease: 'expo.out', overwrite: 'auto' }, to)); else gsap.set(ind, to);
-    }
-    function initMenu() {
-        initMenuPreview();
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveInd(false); });
-        setTimeout(function () { moveInd(false); }, 400);
-        $(window).on('resize', function () { moveInd(false); });
-        // counts
-        $('.menu-tab').each(function () {
-            var id = $(this).data('target');
-            var n = $('#' + id + ' .menu-item').length;
-            $(this).find('small').text(id === 'menu-all' ? $('#menu-all .menu-item').length : n);
-        });
-        // banners
-        $.each(BANNERS, function (id, b) {
-            var $blk = $('#' + id);
-            if ($blk.length) $blk.prepend('<figure class="menu-banner" aria-hidden="true"><img src="' + b[0] + '" alt="" loading="lazy" decoding="async" style="object-position:' + b[1] + '"><span>' + b[2] + '</span></figure>');
-        });
-        $('.menu-tab').on('click', function () { activateMenuTab($(this).data('target')); });
+    function normCat(c) { return String(c || 'all').replace(/^menu-/, ''); }
+    function menuRefresh(ms) { clearTimeout(menuRefreshT); menuRefreshT = setTimeout(function () { if (hasGSAP) ScrollTrigger.refresh(); }, ms || 500); }
+    function isCompactMenu() { return window.matchMedia('(max-width: 960px)').matches; }
+    function activateMenuTab(id, fromLink) { setCat(normCat(id), { fromLink: !!fromLink }); }   /* kept for [data-menu-cat] links */
 
-        // search
-        var $in = $('#menu-search-input'), $clear = $('#menu-search-clear'), $empty = $('#menu-empty');
-        $in.on('input', function () {
-            var q = this.value.toLowerCase().trim();
-            $clear.css('display', q ? 'flex' : 'none');
-            if (q) activateMenuTab('menu-all', true);
-            var any = false;
-            $('#menu-all .menu-item').each(function () {
-                var hit = $(this).find('.menu-item-name').text().toLowerCase().indexOf(q) > -1;
-                $(this).toggleClass('is-hidden', !hit); if (hit) any = true;
-            });
-            $('#menu-all .menu-category').each(function () {
-                $(this).toggleClass('is-hidden', $(this).find('.menu-item:not(.is-hidden)').length === 0);
-            });
-            $empty.toggle(!!q && !any);
-            clearTimeout(menuRefreshT);
-            menuRefreshT = setTimeout(function () { if (hasGSAP) ScrollTrigger.refresh(); }, 400);
+    /* ---------- filtering ---------- */
+    function applyFilter() {
+        var toks = kx.q ? kx.q.split(' ') : [], vis = [], per = {}, total = 0;
+        kx.items.forEach(function (li) {
+            var ok = !toks.length || toks.every(function (t) { return li._hay.indexOf(t) > -1; });
+            if (ok) { per[li._cat] = (per[li._cat] || 0) + 1; total++; }
+            var show = ok && (kx.cat === 'all' || li._cat === kx.cat);
+            li.classList.toggle('is-hidden', !show);
+            if (show) vis.push(li);
         });
-        $clear.on('click', function () { $in.val('').trigger('input').trigger('focus'); });
+        kx.cats.forEach(function (sec) {
+            var n = per[sec.getAttribute('data-cat')] || 0;
+            sec.classList.toggle('is-hidden', !(kx.cat === 'all' || sec.getAttribute('data-cat') === kx.cat) || n === 0);
+            var bc = sec.querySelector('.badge-count'); if (bc) bc.textContent = n + (n === 1 ? ' dish' : ' dishes');
+        });
+        kx.tabs.forEach(function (t) {
+            var c = t.getAttribute('data-cat'), n = c === 'all' ? total : (per[c] || 0);
+            t.querySelector('small').textContent = n;
+            t.classList.toggle('is-zero', !!toks.length && n === 0);
+        });
+        var tab = kx.tabs.filter(function (t) { return t.getAttribute('data-cat') === kx.cat; })[0];
+        document.getElementById('menu-body').setAttribute('data-view', kx.cat === 'all' ? 'all' : 'cat');
+        document.getElementById('kx-no').textContent = tab ? tab.querySelector('.mt-no').textContent : '00';
+        document.getElementById('kx-name').textContent = kx.cat === 'all' ? (toks.length ? 'Search results' : 'All dishes') : tab.querySelector('.mt-name').textContent;
+        document.getElementById('kx-count').textContent = vis.length + (vis.length === 1 ? ' dish' : ' dishes');
+        var empty = document.getElementById('menu-empty');
+        if (toks.length && !vis.length) {
+            empty.style.display = 'block';
+            empty.innerHTML = (kx.cat !== 'all' && total) ? 'Nothing in this chapter matches &ndash; ' + total + ' in other chapters. <button type="button" class="menu-empty-all">Search every chapter</button>' : 'Nothing matches that search &ndash; try another dish.';
+        } else empty.style.display = 'none';
+        return vis;
+    }
+
+    /* ---------- chapter indicator ---------- */
+    function moveInd(animate) {
+        var bar = document.getElementById('menu-tabs'), a = bar && bar.querySelector('.menu-tab.active'), ind = bar && bar.querySelector('.tab-ind');
+        if (!a || !ind) return;
+        var to = isCompactMenu() ? { x: a.offsetLeft, y: 0, width: a.offsetWidth - 12, height: 3 } : { x: 0, y: a.offsetTop, width: 3, height: a.offsetHeight };
+        if (window.gsap && motion && animate) gsap.to(ind, Object.assign({ duration: .7, ease: 'expo.out', overwrite: 'auto' }, to));
+        else if (window.gsap) gsap.set(ind, to);
+        else { ind.style.transform = 'translate(' + to.x + 'px,' + to.y + 'px)'; ind.style.width = to.width + 'px'; ind.style.height = to.height + 'px'; }
+    }
+
+    /* ---------- active dish: one photograph, swapped by clip-path ---------- */
+    function stageShown() { return kx.stage && kx.stage.photo.offsetParent !== null; }
+    function setStageImage(slug, mode) {
+        var st = kx.stage, info = DISH_IMAGES[slug]; if (!info) return;
+        var src = info[0], pos = info[2];
+        if (!motion || !window.gsap || mode === 'instant') {
+            if (st.tw) { st.tw.kill(); st.tw = null; }
+            st.front.src = src; st.front.style.objectPosition = pos; st.front.style.visibility = 'visible'; st.back.style.visibility = 'hidden'; return;
+        }
+        if (st.tw) { st.tw.progress(1); st.tw = null; }
+        var front = st.front, back = st.back, token = ++st.token;
+        back.style.objectPosition = pos; back.src = src;
+        var ready = new Promise(function (res) { var done = false, fin = function () { if (!done) { done = true; res(); } }; if (back.decode) back.decode().then(fin, fin); else back.onload = fin; setTimeout(fin, 700); });
+        ready.then(function () {
+            if (token !== st.token) return;
+            back.style.visibility = 'visible';
+            st.tw = gsap.timeline({ onComplete: function () {
+                back.style.zIndex = 1; front.style.zIndex = 2; front.style.visibility = 'hidden';
+                gsap.set([front, back], { clearProps: 'clipPath,transform' });
+                st.front = back; st.back = front; st.tw = null;
+            } });
+            st.tw.fromTo(back, { clipPath: mode === 'shutter' ? 'inset(50% 0% 50% 0%)' : 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: mode === 'shutter' ? .85 : .7, ease: 'expo.inOut' }, 0)
+                .fromTo(back, { scale: 1.16 }, { scale: 1, duration: 1.1, ease: 'expo.out' }, 0)
+                .to(front, { scale: .96, duration: .7, ease: 'power2.in' }, 0);
+        });
+    }
+    function setStageCaption(li, anim) {
+        var els = { cat: document.getElementById('kx-pcat'), name: document.getElementById('kx-pname'), price: document.getElementById('kx-pprice'), tag: document.getElementById('kx-ptag'), no: document.getElementById('kx-pno') };
+        els.cat.textContent = li._catName; els.name.textContent = li.getAttribute('data-name');
+        els.price.textContent = li.querySelector('.menu-item-price').textContent; els.tag.textContent = li.getAttribute('data-tag') || '';
+        els.no.textContent = 'No. ' + String(li._no).padStart(2, '0') + ' / ' + kx.items.length;
+        if (anim && motion && window.gsap) gsap.fromTo([els.cat, els.name, els.price], { clipPath: 'inset(100% 0% 0% 0%)', y: 14 }, { clipPath: 'inset(-10% -2% -10% -2%)', y: 0, duration: .75, ease: 'power3.out', stagger: .06, clearProps: 'clipPath,transform', overwrite: 'auto' });
+    }
+    function setActive(li, o) {
+        o = o || {};
+        if (kx.cur && kx.cur !== li) kx.cur.classList.remove('is-active');
+        if (!li) { kx.cur = null; return; }
+        li.classList.add('is-active'); kx.cur = li;
+        if (!kx.stage || !stageShown()) return;
+        var slug = li.getAttribute('data-dish');
+        if (kx.shown === slug && !o.force) return;
+        var first = !kx.shown; kx.shown = slug;
+        setStageImage(slug, first ? 'instant' : o.mode || 'wipe');
+        setStageCaption(li, !first && !o.instant);
+    }
+
+    /* ---------- chapter switching ---------- */
+    function setCat(cat, o) {
+        o = o || {};
+        var tab = kx.tabs.filter(function (t) { return t.getAttribute('data-cat') === cat; })[0];
+        if (!tab) return;
+        if (kx.cat === cat && !o.force) return;
+        kx.cat = cat;
+        kx.tabs.forEach(function (t) { var on = t === tab; t.classList.toggle('active', on); t.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        var bar = document.getElementById('menu-tabs');
+        if (isCompactMenu() && bar) { var nav = bar.parentNode; nav.scrollTo({ left: tab.offsetLeft - 12, behavior: o.fromLink ? 'auto' : 'smooth' }); }
+        var vis = applyFilter();
+        moveInd(!o.fromLink);
+        if (kx.cur) kx.cur.classList.remove('is-open');
+        setActive(vis[0] || null, { mode: 'shutter', force: true });
+        if (!o.fromLink && !o.quiet) {
+            var top = document.getElementById('kx').getBoundingClientRect().top;
+            if (top < 70) scrollToTarget(document.getElementById('kx'), { offset: -(isCompactMenu() ? 4 : 70), duration: .9 });
+        }
+        if (window.gsap && motion && !o.quiet) {
+            gsap.fromTo(vis.slice(0, 14), { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power3.out', stagger: .035, clearProps: 'transform,opacity', overwrite: 'auto' });
+            gsap.fromTo('#kx-chapter > *', { clipPath: 'inset(100% 0% 0% 0%)', y: 18 }, { clipPath: 'inset(-10% -2% -10% -2%)', y: 0, duration: .7, ease: 'power3.out', stagger: .06, clearProps: 'clipPath,transform', overwrite: 'auto' });
+        }
+        menuRefresh(700);
+    }
+
+    function initMenu() {
+        var body = document.getElementById('menu-body'); if (!body) return;
+        kx.items = Array.prototype.slice.call(body.querySelectorAll('.menu-item'));
+        kx.cats = Array.prototype.slice.call(body.querySelectorAll('.menu-category'));
+        kx.tabs = Array.prototype.slice.call(document.querySelectorAll('#menu-tabs .menu-tab'));
+        var catName = {}; kx.cats.forEach(function (c) { catName[c.getAttribute('data-cat')] = c.querySelector('h3').textContent; });
+        kx.items.forEach(function (li, i) {
+            li._cat = li.getAttribute('data-cat'); li._catName = catName[li._cat]; li._no = i + 1;
+            li._hay = (li.getAttribute('data-name') + ' ' + li._catName).toLowerCase();
+            if (!DISH_IMAGES[li.getAttribute('data-dish')]) console.warn('menu: no photograph mapped for', li.getAttribute('data-dish'));
+        });
+        $('#menu-total').text(kx.items.length); $('#menu-chapters').text(kx.cats.length);
+        var photo = document.getElementById('kx-photo');
+        if (photo) {
+            var imgs = photo.querySelectorAll('.kx-img');
+            kx.stage = { photo: photo, front: imgs[0], back: imgs[1], tw: null, token: 0 };
+            root.classList.add('kx-on');
+        }
+        /* indicator */
+        var bar = document.getElementById('menu-tabs');
+        if (bar && !bar.querySelector('.tab-ind')) { var ind = document.createElement('span'); ind.className = 'tab-ind'; ind.setAttribute('aria-hidden', 'true'); bar.insertBefore(ind, bar.firstChild); }
+        var vis = applyFilter(); setActive(vis[0], { instant: true });
+        var settle = function () { moveInd(false); if (kx.cur && kx.stage) { if (!kx.shown && stageShown()) setActive(kx.cur, { force: true, instant: true }); } };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+        setTimeout(settle, 400);
+        window.matchMedia('(max-width: 960px)').addEventListener('change', function () { settle(); });
+        $(window).on('resize', function () { moveInd(false); });
+
+        kx.tabs.forEach(function (t) { t.addEventListener('click', function () { setCat(t.getAttribute('data-cat')); }); });
+
+        /* dish interaction: hover / keyboard focus update the stage; touch opens the row's own photo */
+        $(document).on('pointerover', '#menu-body .menu-item', function (e) { if (e.pointerType && e.pointerType !== 'mouse') return; if (this !== kx.cur) setActive(this); })
+            .on('focusin', '#menu-body .menu-item', function () { if (this !== kx.cur) setActive(this); })
+            .on('click', '#menu-body .menu-item', function (e) {
+                if ($(e.target).closest('button, a').length) return;
+                if (isCompactMenu()) {
+                    var li = this, open = !li.classList.contains('is-open');
+                    kx.items.forEach(function (x) { x.classList.remove('is-open'); });
+                    if (open) {
+                        if (!li.querySelector('.mi-wide')) { var w = document.createElement('div'); w.className = 'mi-wide'; w.innerHTML = '<img alt="' + li.getAttribute('data-name').replace(/"/g, '&quot;') + '" width="960" height="720" decoding="async" src="' + DISH_IMAGES[li.getAttribute('data-dish')][0] + '" style="object-position:' + DISH_IMAGES[li.getAttribute('data-dish')][2] + '">'; li.appendChild(w); }
+                        li.classList.add('is-open');
+                    }
+                    setActive(li);
+                } else setActive(this);
+            })
+            .on('click', '.menu-empty-all', function () { setCat('all', { quiet: true }); });
+
+        /* search: live, across every chapter; a query switches to All, chapters then narrow it */
+        var $in = $('#menu-search-input'), $clear = $('#menu-search-clear');
+        var run = function () {
+            kx.q = $in.val().toLowerCase().replace(/\s+/g, ' ').trim();
+            $clear.css('display', kx.q ? 'flex' : 'none');
+            if (kx.q && kx.cat !== 'all') { setCat('all', { quiet: true, fromLink: true }); return; }
+            var v = applyFilter();
+            if (!kx.cur || kx.cur.classList.contains('is-hidden')) setActive(v[0] || null);
+            menuRefresh(400);
+        };
+        $in.on('input', run).on('keydown', function (e) { if (e.key === 'Escape' && this.value) { this.value = ''; run(); } });
+        $clear.on('click', function () { $in.val(''); run(); $in.trigger('focus'); });
     }
 
     /* ==================================================================
@@ -364,7 +499,7 @@
         document.addEventListener('pointerover', function (e) {
             var t = e.target; if (!t || !t.closest) return;
             var s = t.closest('.add-to-cart-btn') ? ['add', 'Add +'] : t.closest('.rev-track') ? ['drag', 'Drag'] : t.closest('.gp') ? ['scroll', 'Scroll'] :
-                t.closest('.menu-item:not(.pick)') ? ['view', 'View'] : t.closest('.sig-fig, .about-img-a, .intro-img, .pick') ? ['photo', ''] :
+                t.closest('.menu-item') ? ['view', 'View'] : t.closest('.sig-fig, .about-img-a, .intro-img, .kx-photo') ? ['photo', ''] :
                     t.closest('a, button, input, .ticket') ? ['hover', ''] : ['', ''];
             if (s[0] === last) return; last = s[0];
             ring.setAttribute('data-state', s[0]); lbl.textContent = s[1];
@@ -405,6 +540,39 @@
         return 'inset(' + top + 'px ' + x + 'px ' + bottom + 'px ' + x + 'px round 8px)';
     }
 
+    /* ---------- typography: flat, masked 2D reveals ----------
+       No perspective, no rotateX/rotateY, no scale squeeze: the old 3D entrance foreshortened each word while its
+       mask also clipped it, then snapped flat when the transform was removed. Each treatment below is ONE timeline
+       on ONE trigger, only moves/clips in screen space, and clears its inline transform when it finishes.
+         rise  – words climb out from under a baseline mask, staggered by line (default, paragraphs too)
+                 · words inside .serif also get a left-to-right ink wipe
+         track – large promo headings (data-tx="track" / .offers-title / .gal-title): rise + horizontal wipe
+                 + letter-spacing that settles; skipped automatically if the line has no room to breathe */
+    function typeReveal(el, words, mode) {
+        if (!words.length) return;
+        var treat = el.getAttribute('data-tx') || (el.classList.contains('offers-title') || el.classList.contains('gal-title') ? 'track' : 'rise');
+        var display = el.classList.contains('display'), seen = {};
+        words.forEach(function (w) { var l = w._line || 0; w._pos = seen[l] = (seen[l] == null ? 0 : seen[l] + 1); });
+        var delay = function (i, t) { return (t._line || 0) * (display ? .12 : .09) + (t._pos || 0) * (display ? .05 : .035); };
+        var serif = words.filter(function (w) { return w.closest('.serif'); });
+        var tl = gsap.timeline({
+            scrollTrigger: { trigger: el, start: 'top 86%', toggleActions: 'play none none none' },
+            onComplete: function () { gsap.set(words, { clearProps: 'transform,clipPath' }); gsap.set(el, { clearProps: 'letterSpacing,clipPath' }); }
+        });
+        tl.fromTo(words, { yPercent: 112, xPercent: function (i) { return display ? (i % 2 ? 5 : -5) : 0; } },
+            { yPercent: 0, xPercent: 0, duration: display ? 1.05 : .9, ease: 'power4.out', stagger: delay }, 0);
+        if (serif.length) tl.fromTo(serif, { clipPath: 'inset(-30% 100% -30% -12%)' }, { clipPath: 'inset(-30% -14% -30% -12%)', duration: .95, ease: 'power3.inOut', stagger: delay }, .08);
+        if (treat === 'track') {
+            var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize), cur = parseFloat(cs.letterSpacing) || 0;
+            var lastW = words[words.length - 1], room = el.clientWidth - (lastW.getBoundingClientRect().right - words[0].getBoundingClientRect().left);
+            var extra = .07 * fs, oneLine = !lastW._line;
+            if (oneLine && extra * el.textContent.length < room * .85) {
+                tl.fromTo(el, { letterSpacing: (cur + extra) + 'px' }, { letterSpacing: cur + 'px', duration: 1.5, ease: 'power3.out' }, 0)
+                    .fromTo(el, { clipPath: 'inset(-12% 100% -24% -2%)' }, { clipPath: 'inset(-12% -4% -24% -2%)', duration: 1.1, ease: 'power3.inOut' }, 0);
+            }
+        }
+    }
+
     /* ---------- build every scroll-driven animation (re-run on width change) ---------- */
     function build() {
         if (buildAC) buildAC.abort(); buildAC = new AbortController();
@@ -417,18 +585,12 @@
         ctx = gsap.context(function () {
             var mobile = window.innerWidth <= 960;
 
-            /* ---- text: split once, then reveal on scroll ---- */
+            /* ---- text: split once, then reveal on scroll (flat 2D masked treatments, see typeReveal) ---- */
             document.querySelectorAll('[data-split]').forEach(function (el) {
-                var mode = el.getAttribute('data-split');
-                if (el.classList.contains('sig-name')) return;
+                if (el.classList.contains('sig-name')) return;     // choreographed inside its signature timeline
                 var words = splitWords(el);
-                if (mode === 'lines') lineIndexes(words);
-                var persp = el.classList.contains('display') && !mobile ? { rotateX: -62, transformPerspective: 800, transformOrigin: '50% 100%' } : {};
-                gsap.from(words, Object.assign({}, persp, {
-                    yPercent: 115, duration: 1.15, ease: EASE,
-                    stagger: mode === 'lines' ? function (i, t) { return (t._line || 0) * .1; } : .06,
-                    scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
-                }));
+                lineIndexes(words);
+                typeReveal(el, words, el.getAttribute('data-split'));
             });
 
             /* ---- HERO: pinned, scroll-scrubbed storyline ---- */
@@ -561,14 +723,7 @@
                 t.fromTo(el, { clipPath: 'inset(0% 100% 0% 0%)', y: 40 }, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1.2, ease: 'expo.inOut', clearProps: 'clipPath' }, i % 2 ? .12 : 0)
                     .from(stub, { x: -60, duration: 1.1, ease: 'expo.out' }, .35)
                     .from(chars, { opacity: 0, y: 8, duration: .4, stagger: .045, ease: 'power2.out' }, .6)
-                    .from(big, { scale: 1.7, rotateX: -60, transformPerspective: 500, opacity: 0, duration: 1, ease: 'expo.out' }, .55);
-            });
-
-            /* ---- menu picks ---- */
-            gsap.utils.toArray('.pick').forEach(function (el) {
-                var im = el.querySelector(':scope > img');
-                gsap.from(el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.3, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 86%' } });
-                if (im) gsap.fromTo(im, { yPercent: -6, scale: 1.12 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+                    .fromTo(big, { clipPath: 'inset(-10% 100% -10% -6%)', scale: 1.2, transformOrigin: '0% 60%', opacity: 0 }, { clipPath: 'inset(-10% -8% -10% -6%)', scale: 1, opacity: 1, duration: 1.1, ease: 'power4.out', clearProps: 'clipPath,transform,opacity' }, .55);
             });
 
             /* ---- reviews cards ---- */
@@ -626,10 +781,10 @@
                     t.fromTo(fig, { clipPath: 'circle(0% at 100% 100%)' }, { clipPath: 'circle(150% at 100% 100%)', duration: 1.7, ease: 'power3.inOut' }, 0)
                         .fromTo(img, { scale: 1.3, rotate: 4 }, { scale: 1, rotate: 0, duration: 2.2, ease: 'expo.out' }, 0);
                 }
-                /* oversized number: a different entrance per plate */
-                var nv = [{ x: -140, opacity: 0 }, { y: -90, rotateX: -80, transformPerspective: 700, transformOrigin: '50% 0%', opacity: 0 }, { x: 160, opacity: 0 }, { scale: 2.2, rotateX: 60, transformPerspective: 700, opacity: 0 }][i % 4];
-                t.from(no, Object.assign({ duration: 1.3, ease: 'expo.out' }, nv), .35)
-                    .from(words, { yPercent: 115, rotate: i % 2 ? 4 : -4, duration: 1, ease: EASE, stagger: .09 }, .65)
+                /* oversized number: flat outline wipe, a different direction per plate */
+                var nv = [{ f: { clipPath: 'inset(-6% 100% -6% -4%)', x: -70 } }, { f: { clipPath: 'inset(-6% -4% 100% -4%)', y: -56 } }, { f: { clipPath: 'inset(-6% -4% -6% 100%)', x: 80 } }, { f: { clipPath: 'inset(100% -4% -6% -4%)', y: 56 } }][i % 4];
+                t.fromTo(no, nv.f, { clipPath: 'inset(-6% -6% -6% -4%)', x: 0, y: 0, duration: 1.3, ease: 'power4.out', clearProps: 'clipPath' }, .35)
+                    .from(words, { yPercent: 112, xPercent: i % 2 ? 4 : -4, duration: 1, ease: 'power4.out', stagger: .09 }, .65)
                     .from(p, { opacity: 0, y: 26, duration: .9, ease: 'power3.out' }, 1.1)
                     .from(price, { opacity: 0, letterSpacing: '.3em', duration: 1, ease: 'power3.out' }, 1.2)
                     .from(pb, { scale: 1.5, transformOrigin: '0 100%', duration: .9, ease: 'back.out(2.2)' }, 1.3)
@@ -680,6 +835,7 @@
                 ScrollTrigger.create({ trigger: m, start: 'top bottom', end: 'bottom top', onToggle: function (s) { vis = s.isActive; vis ? t.play() : t.pause(); } });
                 m._marq = { tween: t, dir: dir };
             });
+            menuEntrance(mobile);
             fx(mobile);
         });
 
@@ -720,6 +876,46 @@
 
 
     /* ==================================================================
+       4a · MENU ENTRANCE – kitchen-pass reveal (runs inside build()'s gsap.context)
+       a flame line crosses the section boundary · count-up total · index opens tab by tab ·
+       first dish photograph opens like a shutter · catalogue follows with a short stagger
+       ================================================================== */
+    function menuEntrance(mobile) {
+        var menu = document.getElementById('menu'); if (!menu) return;
+        var fl = menu.querySelector('.menu-flame');
+        if (fl) {
+            var line = fl.querySelector('i'), glyph = fl.querySelector('svg');
+            gsap.timeline({ scrollTrigger: { trigger: menu, start: 'top 88%', toggleActions: 'play none none none' } })
+                .fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 1.7, ease: 'expo.inOut' }, 0)
+                .fromTo(glyph, { x: 0, opacity: 1 }, { x: function () { return fl.offsetWidth; }, duration: 1.7, ease: 'expo.inOut', immediateRender: false }, 0)
+                .to(glyph, { opacity: 0, duration: .35, ease: 'power1.in' }, 1.4);
+        }
+        var tot = document.getElementById('menu-total');
+        if (tot) {
+            var N = kx.items.length, o = { v: 0 }; tot.textContent = '0';
+            gsap.fromTo(tot, { clipPath: 'inset(100% 0% 0% 0%)', yPercent: 30 }, { clipPath: 'inset(-6% -4% -6% -4%)', yPercent: 0, duration: 1.1, ease: 'power4.out', clearProps: 'clipPath,transform', scrollTrigger: { trigger: tot, start: 'top 90%' } });
+            ScrollTrigger.create({ trigger: tot, start: 'top 90%', once: true, onEnter: function () {
+                gsap.to(o, { v: N, duration: 1.5, ease: 'power3.out', onUpdate: function () { tot.textContent = Math.round(o.v); }, onComplete: function () { tot.textContent = N; } });
+            } });
+        }
+        gsap.from('.kx-edge-i', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut', stagger: .1, clearProps: 'clipPath', scrollTrigger: { trigger: '.kx-edge', start: 'top 92%' } });
+        gsap.from('.kx-edge-i img', { scale: 1.4, duration: 1.6, ease: 'expo.out', stagger: .1, clearProps: 'transform', scrollTrigger: { trigger: '.kx-edge', start: 'top 92%' } });
+
+        var kxEl = document.getElementById('kx'); if (!kxEl) return;
+        var rows = kx.items.filter(function (li) { return !li.classList.contains('is-hidden'); }).slice(0, 7);
+        var tl = gsap.timeline({ scrollTrigger: { trigger: kxEl, start: 'top 76%', toggleActions: 'play none none none' } });
+        tl.fromTo('#menu-tabs .menu-tab', { clipPath: 'inset(0% 100% 0% 0%)', x: -16 }, { clipPath: 'inset(0% -2% 0% -2%)', x: 0, duration: .8, ease: 'power3.out', stagger: .05, clearProps: 'clipPath,transform' }, 0)
+            .fromTo('.menu-search-wrapper', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(-10% -2% -10% -2%)', duration: .9, ease: 'power3.inOut', clearProps: 'clipPath' }, .1)
+            .fromTo('#kx-chapter > *', { clipPath: 'inset(100% 0% 0% 0%)', y: 18 }, { clipPath: 'inset(-10% -2% -10% -2%)', y: 0, duration: .8, ease: 'power3.out', stagger: .07, clearProps: 'clipPath,transform' }, .25)
+            .fromTo(rows, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .07, clearProps: 'transform,opacity' }, .4);
+        if (!mobile && kx.stage) {
+            tl.fromTo('#kx-photo', { clipPath: 'inset(50% 0% 50% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.inOut', clearProps: 'clipPath' }, .15)
+                .fromTo(kx.stage.front, { scale: 1.22 }, { scale: 1, duration: 1.8, ease: 'expo.out', clearProps: 'transform' }, .15)
+                .fromTo('.kx-cap > *', { clipPath: 'inset(100% 0% 0% 0%)', y: 16 }, { clipPath: 'inset(-10% -2% -10% -2%)', y: 0, duration: .8, ease: 'power3.out', stagger: .08, clearProps: 'clipPath,transform' }, .7);
+        }
+    }
+
+    /* ==================================================================
        4b · FX LAYER – bespoke section motion (runs inside build()'s gsap.context)
        ================================================================== */
     function fx(mobile) {
@@ -727,18 +923,13 @@
 
         /* labels slide open horizontally */
         gsap.utils.toArray('.label').forEach(function (el) {
-            gsap.from(el, { clipPath: 'inset(0% 100% 0% 0%)', x: -18, duration: 1.1, ease: 'expo.out', clearProps: 'clipPath', scrollTrigger: { trigger: el, start: 'top 88%' } });
+            gsap.from(el, { clipPath: 'inset(0% 100% 0% 0%)', x: -18, duration: 1.1, ease: 'power4.out', clearProps: 'clipPath,transform', scrollTrigger: { trigger: el, start: 'top 88%' } });
         });
 
-        /* editorial serif words: characters settle with a controlled tilt */
-        gsap.utils.toArray('.display .serif .wi').forEach(function (wi) {
-            if (wi.closest('.hero')) return;
-            var chars = splitCharsLite(wi);
-            gsap.from(chars, { yPercent: 55, rotate: function (i) { return i % 2 ? 9 : -9; }, opacity: 0, duration: 1, ease: 'expo.out', stagger: .035, scrollTrigger: { trigger: wi, start: 'top 86%' } });
+        /* oversized numbers (stats): flat baseline reveal; the count-up lives in build() */
+        gsap.utils.toArray('.stat b').forEach(function (b, i) {
+            gsap.fromTo(b, { clipPath: 'inset(100% 0% 0% 0%)', yPercent: 45 }, { clipPath: 'inset(-6% -4% -6% -4%)', yPercent: 0, duration: 1, ease: 'power4.out', delay: i * .12, clearProps: 'clipPath,transform', scrollTrigger: { trigger: '.stats', start: 'top 86%' } });
         });
-
-        /* oversized numbers (stats): perspective entrance */
-        gsap.from('.stat b', { rotateX: -70, scale: .8, opacity: 0, transformPerspective: 700, transformOrigin: '50% 100%', stagger: .12, duration: 1.2, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: '.stats', start: 'top 86%' } });
 
         /* intro: diagonal-blade image reveal, highlighted words track open, hand-drawn rule under the stats */
         var ii = document.querySelector('.intro-img');
@@ -818,16 +1009,14 @@
                 } });
         }
 
-        /* footer wordmark: ONE tween + ONE trigger drives perspective, rise, scale, tracking, opacity and fill.
-           The wordmark sits above a short footer bar, so 'bottom bottom' is never reachable and the old range
-           froze mid-tilt at page end. The end is clamped to the real scroll limit and the tween is rescaled to
-           fill that range, so progress always reaches 1 exactly when the page stops. */
+        /* footer wordmark: ONE tween + ONE trigger drives rise, tracking, opacity and the outline→solid fill.
+           Flat: no perspective or rotation. The wordmark sits above a short footer bar, so 'bottom bottom' is never
+           reachable; the end is clamped to the real scroll limit so progress reaches 1 exactly when the page stops. */
         var fb = document.getElementById('footer-big');
         if (fb) {
-            gsap.set(fb, { transformPerspective: 1400, transformOrigin: '50% 100%' });
             gsap.fromTo(fb,
-                { rotateX: mobile ? 14 : 20, yPercent: 30, scale: .95, opacity: .35, letterSpacing: function () { return (-.05 * parseFloat(getComputedStyle(fb).fontSize)) + 'px'; }, '--fill': '0%' },
-                { rotateX: 0, yPercent: 0, scale: 1, opacity: 1, letterSpacing: function () { return (-.01 * parseFloat(getComputedStyle(fb).fontSize)) + 'px'; }, '--fill': '100%', ease: 'none', immediateRender: true,
+                { yPercent: 14, opacity: .35, letterSpacing: function () { return (-.05 * parseFloat(getComputedStyle(fb).fontSize)) + 'px'; }, '--fill': '0%' },
+                { yPercent: 0, opacity: 1, letterSpacing: function () { return (-.01 * parseFloat(getComputedStyle(fb).fontSize)) + 'px'; }, '--fill': '100%', ease: 'none', immediateRender: true,
                     scrollTrigger: {
                         trigger: fb, start: 'top 100%', invalidateOnRefresh: true, scrub: .15,
                         end: function (self) {
@@ -841,15 +1030,6 @@
         var i = 0;
         return d.replace(/-?\d+(\.\d+)?/g, function (n) { return (parseFloat(n) * ((i++ % 2) ? sy : sx)).toFixed(1); });
     }
-    function splitCharsLite(el) {
-        var t = el.textContent, out = [];
-        el.textContent = '';
-        t.split('').forEach(function (chr) {
-            var s = document.createElement('span'); s.className = 'ch'; s.textContent = chr; el.appendChild(s); out.push(s);
-        });
-        return out;
-    }
-
     /* ==================================================================
        4c · AMBIENT LIGHT, REVIEWS DRAG, MENU POLISH (registered once)
        ================================================================== */
@@ -979,8 +1159,8 @@
         function flyToCart(btn) {
             var cart = visibleCart(); if (!cart) return;
             var $it = $(btn).closest('.menu-item'), src = '';
-            var own = $it.hasClass('pick') ? $it.children('img')[0] : null;
-            if (own) src = own.getAttribute('src'); else { var bn = $it.length ? bannerFor($it) : null; if (bn) src = bn[0]; }
+            var own = $it.find('.mi-thumb img')[0];
+            if (own) src = own.getAttribute('src');
             var a = btn.getBoundingClientRect(), b = cart.getBoundingClientRect();
             var x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
             var el = document.createElement('div'); el.className = 'fly'; el.setAttribute('aria-hidden', 'true');
@@ -1258,7 +1438,7 @@
         // no animation libs or reduced motion: everything is already visible, just drop the loader
         $('#preloader').remove(); $('body').removeClass('is-loading');
         if (hasGSAP) { /* reduced motion: keep native smooth scrolling */ }
-        var els = $('.pick, .ticket');
+        var els = $('.ticket');
         els.css({ opacity: 1 });
     }
 

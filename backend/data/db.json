@@ -1,6 +1,89 @@
 {
   "orders": [
     {
+      "orderId": "CDD89VB30AO",
+      "items": [
+        {
+          "id": "item_19_chicken_dinner_grill",
+          "name": "Chicken Dinner Grilled Chicken + Pepsi Half",
+          "price": 240,
+          "emoji": "🍗",
+          "qty": 1,
+          "lineTotal": 240
+        },
+        {
+          "id": "item_23_crispy_chicken_shawa",
+          "name": "Crispy Chicken Shawarma",
+          "price": 105,
+          "emoji": "🍗",
+          "qty": 1,
+          "lineTotal": 105
+        },
+        {
+          "id": "item_30_veg_schezwan_quesadi",
+          "name": "Veg Schezwan Quesadilla",
+          "price": 140,
+          "emoji": "🍽️",
+          "qty": 1,
+          "lineTotal": 140
+        },
+        {
+          "id": "item_37_bbq_chicken_pizza",
+          "name": "BBQ Chicken Pizza",
+          "price": 170,
+          "emoji": "🍗",
+          "qty": 1,
+          "lineTotal": 170
+        },
+        {
+          "id": "item_47_chicken_alfredo_chef",
+          "name": "Chicken Alfredo Chef's Pick",
+          "price": 190,
+          "emoji": "🍗",
+          "qty": 1,
+          "lineTotal": 190
+        },
+        {
+          "id": "item_53_hot_&_crispy_wings_h",
+          "name": "Hot & Crispy Wings Hot",
+          "price": 120,
+          "emoji": "🍽️",
+          "qty": 1,
+          "lineTotal": 120
+        },
+        {
+          "id": "item_56_vanilla_shake",
+          "name": "Vanilla Shake",
+          "price": 90,
+          "emoji": "🍽️",
+          "qty": 1,
+          "lineTotal": 90
+        }
+      ],
+      "totals": {
+        "subtotal": 1055,
+        "discount": 0,
+        "deliveryFee": 20,
+        "total": 1075
+      },
+      "user": {
+        "phone": "9344304597",
+        "name": "Guest Customer"
+      },
+      "address": {
+        "street": "123 Main Food Street",
+        "area": "Commercial Hub",
+        "pincode": "625001",
+        "landmark": "Near Central Station",
+        "type": "home"
+      },
+      "paymentMethod": "CASH_ON_DELIVERY",
+      "status": "CONFIRMED",
+      "assignedAgent": "Suresh P.",
+      "timestamp": "7 Dec 2026, 5:39 pm",
+      "createdAt": "2026-12-07T12:09:44.895Z"
+    },
+    {
       "orderId": "CD5UXOK3DQC",
       "items": [
         {
@@ -71,7 +154,13 @@
       "createdAt": "2026-07-29T08:58:27.751Z"
     }
   ],
-  "users": [],
+  "users": [
+    {
+      "phone": "9344304597",
+      "name": "Guest Customer",
+      "lastLogin": "2026-12-07T12:09:19.831Z"
+    }
+  ],
   "menu": [
     {
       "id": "item_1",

@@ -82,6 +82,7 @@
 
             <div class="hl hl-1" aria-hidden="true"><span class="tag">from the</span><span class="hw-wrap"><span class="hw hw-flame">Flame</span></span></div>
 
+            <div class="hero-haze" aria-hidden="true"></div>
             <div class="hero-media">
                 <img src="grill.webp" width="849" height="1200" alt="A whole chicken roasting over open flames with grilled lemon and rosemary" fetchpriority="high" decoding="async">
             </div>
@@ -161,7 +162,7 @@
                         <h3 class="display sig-name" data-split="words">Grilled chicken</h3>
                         <p>Our fire-grilled specialty, served with a Pepsi. Order the full bird and share the table.</p>
                         <div class="sig-price"><b>₹450</b><span>With Pepsi (full)</span></div><br>
-                        <a class="btn magnetic" href="#menu" data-menu-cat="menu-bucket">Order from menu <span class="arr">→</span></a>
+                        <a class="btn magnetic" href="#menu" data-menu-cat="grill">Order from menu <span class="arr">→</span></a>
                     </div>
                 </article>
                 <article class="sig-item">
@@ -172,7 +173,7 @@
                         <h3 class="display sig-name" data-split="words">Sky Scraper burger</h3>
                         <p>The tower burger – our tallest, loudest and most-ordered stack.</p>
                         <div class="sig-price"><b>₹320</b><span>Tower</span></div><br>
-                        <a class="btn magnetic" href="#menu" data-menu-cat="menu-burger">Order from menu <span class="arr">→</span></a>
+                        <a class="btn magnetic" href="#menu" data-menu-cat="burger">Order from menu <span class="arr">→</span></a>
                     </div>
                 </article>
                 <article class="sig-item">
@@ -182,7 +183,7 @@
                         <h3 class="display sig-name" data-split="words">Peri Peri shawarma</h3>
                         <p>Rolled warm, with a peri peri kick that keeps you coming back.</p>
                         <div class="sig-price"><b>₹130</b><span>Chicken</span></div><br>
-                        <a class="btn magnetic" href="#menu" data-menu-cat="menu-shawarma">Order from menu <span class="arr">→</span></a>
+                        <a class="btn magnetic" href="#menu" data-menu-cat="shawarma">Order from menu <span class="arr">→</span></a>
                     </div>
                 </article>
                 <article class="sig-item">
@@ -193,7 +194,7 @@
                         <h3 class="display sig-name" data-split="words">Classic BBQ pizza</h3>
                         <p>Smoky BBQ chicken on a crisp base – a Chicken Dinner favourite.</p>
                         <div class="sig-price"><b>₹180</b><span>Chicken</span></div><br>
-                        <a class="btn magnetic" href="#menu" data-menu-cat="menu-pizza">Order from menu <span class="arr">→</span></a>
+                        <a class="btn magnetic" href="#menu" data-menu-cat="pizza">Order from menu <span class="arr">→</span></a>
                     </div>
                 </article>
             </div>
@@ -291,52 +292,561 @@
 
     <!-- ====================== MENU ====================== -->
     <section class="section menu light" id="menu" aria-labelledby="menu-h">
+        <div class="menu-flame" aria-hidden="true"><i></i><svg viewBox="0 0 24 30"><path fill="#F36B2B" d="M12 1C13 9 21 12 21 20a9 9 0 0 1-18 0c0-5 3-7 5-10 0 3 2 5 3 5-1-5 0-10 1-14z"/></svg></div>
         <div class="wrap">
-            <div class="menu-top">
-                <h2 class="display menu-title" id="menu-h" data-split="words" data-exit>The <span class="serif">full</span> menu</h2>
-                <p data-split="lines">Something for every craving, all at unbeatable prices. Tap + Add and it goes straight to your cart.</p>
-            </div>
-
-            <ul class="picks" aria-label="Featured dishes">
-                <li class="pick menu-item" data-reveal-pick>
-                    <img src="burger.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 40%">
-                    <div class="menu-item-left"><span class="pick-k">Burgers · Best</span><span class="menu-item-name">Sky Scraper Burger (Tower)</span></div>
-                    <div class="menu-item-right"><span class="menu-item-price">₹320</span></div>
-                </li>
-                <li class="pick menu-item" data-reveal-pick>
-                    <img src="shawarma.webp" alt="" loading="lazy" decoding="async" style="object-position:30% 60%">
-                    <div class="menu-item-left"><span class="pick-k">Shawarma</span><span class="menu-item-name">Peri Peri Chicken Shawarma</span></div>
-                    <div class="menu-item-right"><span class="menu-item-price">₹130</span></div>
-                </li>
-                <li class="pick menu-item" data-reveal-pick>
-                    <img src="pizzas.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 55%">
-                    <div class="menu-item-left"><span class="pick-k">Pizza · Best</span><span class="menu-item-name">Classic BBQ Chicken Pizza</span></div>
-                    <div class="menu-item-right"><span class="menu-item-price">₹180</span></div>
-                </li>
-            </ul>
-
-            <div class="menu-nav" id="menu-nav">
-                <div class="menu-filter-bar" id="menu-tabs" role="group" aria-label="Menu categories">
-                    <button class="menu-tab active" type="button" data-target="menu-all" aria-pressed="true">All items <small data-count-all></small></button>
-                    <button class="menu-tab" type="button" data-target="menu-burger" aria-pressed="false">Burgers <small></small></button>
-                    <button class="menu-tab" type="button" data-target="menu-chicken" aria-pressed="false">Fried chicken <small></small></button>
-                    <button class="menu-tab" type="button" data-target="menu-bucket" aria-pressed="false">Bucket &amp; grill <small></small></button>
-                    <button class="menu-tab" type="button" data-target="menu-shawarma" aria-pressed="false">Shawarma <small></small></button>
-                    <button class="menu-tab" type="button" data-target="menu-pizza" aria-pressed="false">Pizza <small></small></button>
-                    <button class="menu-tab" type="button" data-target="menu-rice" aria-pressed="false">Rice &amp; pasta <small></small></button>
-                    <button class="menu-tab" type="button" data-target="menu-snacks" aria-pressed="false">Snacks <small></small></button>
-                    <button class="menu-tab" type="button" data-target="menu-drinks" aria-pressed="false">Drinks <small></small></button>
+            <header class="menu-top">
+                <div class="menu-top-copy">
+                    <span class="label menu-kicker">Menu · chapter index</span>
+                    <h2 class="display menu-title" id="menu-h" data-split="words" data-tx="rise" data-exit>The <span class="serif">Kitchen</span> Index</h2>
+                    <p class="menu-lede">Something for every craving, all at unbeatable prices. Pick a chapter, point at a dish, and tap + Add &ndash; it goes straight to your cart.</p>
                 </div>
-            </div>
-            <div class="menu-search-wrapper">
-                <label class="sr-only" for="menu-search-input">Search the menu</label>
-                <input type="search" id="menu-search-input" class="menu-search-input" placeholder="Search a dish – burger, shawarma, pizza…" autocomplete="off">
-                <button id="menu-search-clear" class="menu-search-clear" type="button" title="Clear search" aria-label="Clear search">✕</button>
-            </div>
+                <div class="menu-top-side">
+                    <div class="menu-total" aria-label="Menu size"><b id="menu-total">55</b><span><em id="menu-total-label">dishes</em> across <em id="menu-chapters">11</em> chapters</span></div>
+                    <div class="kx-edge" aria-hidden="true"><span class="kx-edge-i"><img src="menu-images/thumb/sky-scraper-burger.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></span><span class="kx-edge-i"><img src="menu-images/thumb/fried-chicken-bucket.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></span><span class="kx-edge-i"><img src="menu-images/thumb/peri-peri-chicken-shawarma.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></span><span class="kx-edge-i"><img src="menu-images/thumb/classic-bbq-chicken-pizza.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></span></div>
+                </div>
+            </header>
 
-            <div class="menu-body" id="menu-body">
-                <div class="menu-section-block active" id="menu-all"><div class="menu-two-col"><div class="menu-category reveal reveal-delay-1"><div class="menu-cat-header"><div><h3>Chicken Dinner Burger</h3><span class="badge-count">7 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Dinner Filled Burger <span class="badge-popular">Hot</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹150</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Classic Chicken Burger</span></div><div class="menu-item-right"><span class="menu-item-price">₹140</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Classic Grilled Chicken Burger</span></div><div class="menu-item-right"><span class="menu-item-price">₹140</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Juicy Cheesy Stuffed Burger</span></div><div class="menu-item-right"><span class="menu-item-price">₹180</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Sky Storm TNT Burger</span></div><div class="menu-item-right"><span class="menu-item-price">₹160</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Sky Scraper Burger (Tower) <span class="badge-popular">Best</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹320</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Double Town Chicken Burger (No Bun)</span></div><div class="menu-item-right"><span class="menu-item-price">₹200</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div><div class="menu-category reveal reveal-delay-2"><div class="menu-cat-header"><div><h3>Fried Chicken</h3><span class="badge-count">6 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">1 Pc Fried Chicken</span></div><div class="menu-item-right"><span class="menu-item-price">₹80</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">2 Pc Fried Chicken</span></div><div class="menu-item-right"><span class="menu-item-price">₹150</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">3 Pc Fried Chicken</span></div><div class="menu-item-right"><span class="menu-item-price">₹230</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">4 Pc Fried Chicken</span></div><div class="menu-item-right"><span class="menu-item-price">₹280</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">5 Pc Fried Chicken <span class="badge-popular">Value</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹400</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">6 Pc Crispy Chicken Strips</span></div><div class="menu-item-right"><span class="menu-item-price">₹180</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div></div><div class="menu-two-col"><div class="menu-category reveal reveal-delay-1"><div class="menu-cat-header"><div><h3>Family Bucket</h3><span class="badge-count">3 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">8 Pc Fried Chicken + 2 Mayo</span></div><div class="menu-item-right"><span class="menu-item-price">₹580</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">8 Pc Fried Chicken Bucket <span class="badge-popular">Popular</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹530</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Mega Combo (16 Pc + Strips + Fries + Pepsi)</span></div><div class="menu-item-right"><span class="menu-item-price">₹600</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div><div class="menu-category reveal reveal-delay-2"><div class="menu-cat-header"><div><h3>Grill</h3><span class="badge-count">2 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Dinner Grilled Chicken + Pepsi Half</span></div><div class="menu-item-right"><span class="menu-item-price">₹240</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Dinner Grilled Chicken + Pepsi Full <span class="badge-popular">Best</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹450</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div></div><div class="menu-two-col"><div class="menu-category reveal reveal-delay-1"><div class="menu-cat-header"><div><h3>Shawarma</h3><span class="badge-count">5 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Veg Shawarma</span></div><div class="menu-item-right"><span class="menu-item-price">₹95</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Shawarma <span class="badge-popular">Hot</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹95</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Crispy Chicken Shawarma</span></div><div class="menu-item-right"><span class="menu-item-price">₹105</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Peri Peri Chicken Shawarma</span></div><div class="menu-item-right"><span class="menu-item-price">₹130</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">BBQ Chicken Shawarma</span></div><div class="menu-item-right"><span class="menu-item-price">₹130</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div><div class="menu-category reveal reveal-delay-2"><div class="menu-cat-header"><div><h3>Chicken Dinner Rice Bowl</h3><span class="badge-count">4 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Veg Schezwan Rice</span></div><div class="menu-item-right"><span class="menu-item-price">₹100</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Dinner Schezwan Rice</span></div><div class="menu-item-right"><span class="menu-item-price">₹120</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Dinner Special Rice <span class="badge-popular">Special</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹130</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Grilled Chicken Rice</span></div><div class="menu-item-right"><span class="menu-item-price">₹110</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div></div><div class="menu-two-col"><div class="menu-category reveal reveal-delay-1"><div class="menu-cat-header"><div><h3>Wraps / Quesadilla</h3><span class="badge-count">5 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Veg Schezwan Quesadilla</span></div><div class="menu-item-right"><span class="menu-item-price">₹140</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Grilled Paneer Wrap</span></div><div class="menu-item-right"><span class="menu-item-price">₹160</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Grilled Chicken Wrap</span></div><div class="menu-item-right"><span class="menu-item-price">₹110</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Creamy Chicken Wrap <span class="badge-popular">Try</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹110</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Quesadilla</span></div><div class="menu-item-right"><span class="menu-item-price">₹170</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div><div class="menu-category reveal reveal-delay-2"><div class="menu-cat-header"><div><h3>Pizza</h3><span class="badge-count">8 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Peri Peri Chicken Pizza <span class="badge-popular">Hot</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹160</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Mexicana Pizza</span></div><div class="menu-item-right"><span class="menu-item-price">₹180</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">BBQ Chicken Pizza</span></div><div class="menu-item-right"><span class="menu-item-price">₹170</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Classic BBQ Chicken Pizza <span class="badge-popular">Best</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹180</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Cottage Cheese Pizza</span></div><div class="menu-item-right"><span class="menu-item-price">₹155</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Margherita Pizza</span></div><div class="menu-item-right"><span class="menu-item-price">₹140</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Cheese Pizza</span></div><div class="menu-item-right"><span class="menu-item-price">₹110</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span><span class="menu-item-name">Corn Pizza</span></div><div class="menu-item-right"><span class="menu-item-price">₹120</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div></div><div class="menu-two-col"><div class="menu-category"><div class="menu-cat-header"><div><h3>Pasta &amp; Maggi</h3><span class="badge-count">10 items</span></div></div><p class="menu-sub-heading">Maggi</p><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Classic Maggi</span></div><div class="menu-item-right"><span class="menu-item-price">₹55</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Classic Maggi with Cheese</span></div><div class="menu-item-right"><span class="menu-item-price">₹70</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Egg Maggi</span></div><div class="menu-item-right"><span class="menu-item-price">₹65</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Cheese Maggi</span></div><div class="menu-item-right"><span class="menu-item-price">₹100</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul><p class="menu-sub-heading">Pasta</p><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Alfredo <span class="badge-popular">Chef's Pick</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹190</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">White Sauce Pasta</span></div><div class="menu-item-right"><span class="menu-item-price">₹160</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div><div class="menu-category"><div class="menu-cat-header"><div><h3>Fries &amp; Starters</h3><span class="badge-count">11 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">French Fries</span></div><div class="menu-item-right"><span class="menu-item-price">₹80</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Hot &amp; Spicy French Fries</span></div><div class="menu-item-right"><span class="menu-item-price">₹90</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Loaded Baba Fries <span class="badge-popular">Must Try</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹130</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Popcorn</span></div><div class="menu-item-right"><span class="menu-item-price">₹150</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Hot &amp; Crispy Wings <span class="badge-popular">Hot</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹120</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div><div class="menu-category"><div class="menu-cat-header"><div><h3>Mojitos &amp; Shakes</h3><span class="badge-count">10 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Mint Mojito</span></div><div class="menu-item-right"><span class="menu-item-price">₹80</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Blue Angel <span class="badge-popular">Signature</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹80</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Vanilla Shake</span></div><div class="menu-item-right"><span class="menu-item-price">₹90</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Rose Milk Shake</span></div><div class="menu-item-right"><span class="menu-item-price">₹95</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div></div></div><div class="menu-section-block" id="menu-burger"><div class="menu-category"><div class="menu-cat-header"><div><h3>Chicken Dinner Burger</h3><span class="badge-count">7 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Dinner Filled Burger <span class="badge-popular">Hot</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹150</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Classic Chicken Burger</span></div><div class="menu-item-right"><span class="menu-item-price">₹140</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Classic Grilled Chicken Burger</span></div><div class="menu-item-right"><span class="menu-item-price">₹140</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Juicy Cheesy Stuffed Burger</span></div><div class="menu-item-right"><span class="menu-item-price">₹180</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Sky Storm TNT Burger</span></div><div class="menu-item-right"><span class="menu-item-price">₹160</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Sky Scraper Burger (Tower) <span class="badge-popular">Best</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹320</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Double Town Chicken Burger (No Bun)</span></div><div class="menu-item-right"><span class="menu-item-price">₹200</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div></div><div class="menu-section-block" id="menu-chicken"><div class="menu-category"><div class="menu-cat-header"><div><h3>Fried Chicken &amp; Strips</h3><span class="badge-count">6 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">1 Pc Fried Chicken</span></div><div class="menu-item-right"><span class="menu-item-price">₹80</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">2 Pc Fried Chicken</span></div><div class="menu-item-right"><span class="menu-item-price">₹150</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">3 Pc Fried Chicken</span></div><div class="menu-item-right"><span class="menu-item-price">₹230</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">4 Pc Fried Chicken</span></div><div class="menu-item-right"><span class="menu-item-price">₹280</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">5 Pc Fried Chicken <span class="badge-popular">Value</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹400</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">6 Pc Crispy Chicken Strips</span></div><div class="menu-item-right"><span class="menu-item-price">₹180</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div></div><div class="menu-section-block" id="menu-bucket"><div class="menu-two-col"><div class="menu-category"><div class="menu-cat-header"><div><h3>Family Bucket</h3><span class="badge-count">3 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">8 Pc Fried Chicken + 2 Mayo</span></div><div class="menu-item-right"><span class="menu-item-price">₹580</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">8 Pc Fried Chicken Bucket <span class="badge-popular">Popular</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹530</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Mega Combo (16 Pc + Strips + Fries + Pepsi)</span></div><div class="menu-item-right"><span class="menu-item-price">₹600</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div><div class="menu-category"><div class="menu-cat-header"><div><h3>Grill</h3><span class="badge-count">2 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Dinner Grilled Chicken + Pepsi Half</span></div><div class="menu-item-right"><span class="menu-item-price">₹240</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Dinner Grilled Chicken + Pepsi Full <span class="badge-popular">Best</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹450</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div></div></div><div class="menu-section-block" id="menu-shawarma"><div class="menu-category"><div class="menu-cat-header"><div><h3>Shawarma</h3><span class="badge-count">5 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Veg Shawarma</span></div><div class="menu-item-right"><span class="menu-item-price">₹95</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Shawarma <span class="badge-popular">Hot</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹95</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Crispy Chicken Shawarma</span></div><div class="menu-item-right"><span class="menu-item-price">₹105</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Peri Peri Chicken Shawarma</span></div><div class="menu-item-right"><span class="menu-item-price">₹130</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">BBQ Chicken Shawarma</span></div><div class="menu-item-right"><span class="menu-item-price">₹130</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div></div><div class="menu-section-block" id="menu-pizza"><div class="menu-category"><div class="menu-cat-header"><div><h3>Pizza</h3><span class="badge-count">8 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Peri Peri Chicken Pizza <span class="badge-popular">Hot</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹160</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Mexicana Pizza</span></div><div class="menu-item-right"><span class="menu-item-price">₹180</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">BBQ Chicken Pizza</span></div><div class="menu-item-right"><span class="menu-item-price">₹170</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Classic BBQ Chicken Pizza <span class="badge-popular">Best</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹180</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Cottage Cheese Pizza</span></div><div class="menu-item-right"><span class="menu-item-price">₹155</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Margherita Pizza</span></div><div class="menu-item-right"><span class="menu-item-price">₹140</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Cheese Pizza</span></div><div class="menu-item-right"><span class="menu-item-price">₹110</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Corn Pizza</span></div><div class="menu-item-right"><span class="menu-item-price">₹120</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div></div><div class="menu-section-block" id="menu-rice"><div class="menu-two-col"><div class="menu-category"><div class="menu-cat-header"><div><h3>Rice Bowl</h3><span class="badge-count">4 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Veg Schezwan Rice</span></div><div class="menu-item-right"><span class="menu-item-price">₹100</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Dinner Schezwan Rice</span></div><div class="menu-item-right"><span class="menu-item-price">₹120</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Dinner Special Rice <span class="badge-popular">Special</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹130</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Grilled Chicken Rice</span></div><div class="menu-item-right"><span class="menu-item-price">₹110</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div><div class="menu-category"><div class="menu-cat-header"><div><h3>Pasta &amp; Maggi</h3><span class="badge-count">10 items</span></div></div><p class="menu-sub-heading">Maggi</p><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Classic Maggi</span></div><div class="menu-item-right"><span class="menu-item-price">₹55</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Classic Maggi with Cheese</span></div><div class="menu-item-right"><span class="menu-item-price">₹70</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Egg Maggi</span></div><div class="menu-item-right"><span class="menu-item-price">₹65</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Cheese Maggi</span></div><div class="menu-item-right"><span class="menu-item-price">₹100</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul><p class="menu-sub-heading">Pasta</p><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Alfredo <span class="badge-popular">Chef's Pick</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹190</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">White Sauce Pasta</span></div><div class="menu-item-right"><span class="menu-item-price">₹160</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div></div></div><div class="menu-section-block" id="menu-snacks"><div class="menu-category"><div class="menu-cat-header"><div><h3>Fries &amp; Starters</h3><span class="badge-count">11 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">French Fries</span></div><div class="menu-item-right"><span class="menu-item-price">₹80</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Hot &amp; Spicy French Fries</span></div><div class="menu-item-right"><span class="menu-item-price">₹90</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Loaded Baba Fries <span class="badge-popular">Must Try</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹130</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Chicken Popcorn</span></div><div class="menu-item-right"><span class="menu-item-price">₹150</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--nonveg"><span class="diet-dot"></span></span><span class="menu-item-name">Hot &amp; Crispy Wings <span class="badge-popular">Hot</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹120</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div></div><div class="menu-section-block" id="menu-drinks"><div class="menu-category"><div class="menu-cat-header"><div><h3>Mojitos &amp; Shakes</h3><span class="badge-count">10 items</span></div></div><ul class="menu-items-grid"><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Mint Mojito</span></div><div class="menu-item-right"><span class="menu-item-price">₹80</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Blue Angel <span class="badge-popular">Signature</span></span></div><div class="menu-item-right"><span class="menu-item-price">₹80</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Vanilla Shake</span></div><div class="menu-item-right"><span class="menu-item-price">₹90</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li><li class="menu-item"><div class="menu-item-left"><span class="diet-badge diet-badge--veg"><span class="diet-dot"></span></span><span class="menu-item-name">Rose Milk Shake</span></div><div class="menu-item-right"><span class="menu-item-price">₹95</span><button class="fav-btn" type="button" aria-label="Favourite" title="Favourite">♡</button></div></li></ul></div></div> 
-                <p class="menu-empty" id="menu-empty">Nothing matches that search – try another dish.</p>
+            <div class="kx" id="kx">
+                <nav class="kx-index" id="menu-nav" aria-label="Menu chapters">
+                    <div class="menu-filter-bar" id="menu-tabs" role="group" aria-label="Menu categories">
+                        <button class="menu-tab active" type="button" data-cat="all" aria-pressed="true"><i class="mt-no">00</i><b class="mt-name">All dishes</b><small data-count>55</small></button>
+                        <button class="menu-tab" type="button" data-cat="burger" aria-pressed="false"><i class="mt-no">01</i><b class="mt-name">Chicken Dinner Burger</b><small data-count>7</small></button>
+                        <button class="menu-tab" type="button" data-cat="chicken" aria-pressed="false"><i class="mt-no">02</i><b class="mt-name">Fried Chicken</b><small data-count>6</small></button>
+                        <button class="menu-tab" type="button" data-cat="bucket" aria-pressed="false"><i class="mt-no">03</i><b class="mt-name">Family Bucket</b><small data-count>3</small></button>
+                        <button class="menu-tab" type="button" data-cat="grill" aria-pressed="false"><i class="mt-no">04</i><b class="mt-name">Grill</b><small data-count>2</small></button>
+                        <button class="menu-tab" type="button" data-cat="shawarma" aria-pressed="false"><i class="mt-no">05</i><b class="mt-name">Shawarma</b><small data-count>5</small></button>
+                        <button class="menu-tab" type="button" data-cat="rice" aria-pressed="false"><i class="mt-no">06</i><b class="mt-name">Chicken Dinner Rice Bowl</b><small data-count>4</small></button>
+                        <button class="menu-tab" type="button" data-cat="wraps" aria-pressed="false"><i class="mt-no">07</i><b class="mt-name">Wraps / Quesadilla</b><small data-count>5</small></button>
+                        <button class="menu-tab" type="button" data-cat="pizza" aria-pressed="false"><i class="mt-no">08</i><b class="mt-name">Pizza</b><small data-count>8</small></button>
+                        <button class="menu-tab" type="button" data-cat="pasta" aria-pressed="false"><i class="mt-no">09</i><b class="mt-name">Pasta &amp; Maggi</b><small data-count>6</small></button>
+                        <button class="menu-tab" type="button" data-cat="snacks" aria-pressed="false"><i class="mt-no">10</i><b class="mt-name">Fries &amp; Starters</b><small data-count>5</small></button>
+                        <button class="menu-tab" type="button" data-cat="drinks" aria-pressed="false"><i class="mt-no">11</i><b class="mt-name">Mojitos &amp; Shakes</b><small data-count>4</small></button>
+                    </div>
+                </nav>
+
+                <div class="kx-main">
+                    <div class="menu-search-wrapper">
+                        <label class="menu-search-label" for="menu-search-input">Search the index</label>
+                        <input type="search" id="menu-search-input" class="menu-search-input" placeholder="burger, shawarma, pizza&hellip;" autocomplete="off" enterkeyhint="search">
+                        <button id="menu-search-clear" class="menu-search-clear" type="button" title="Clear search" aria-label="Clear search">&times;</button>
+                    </div>
+                    <div class="kx-chapter" id="kx-chapter" aria-live="polite">
+                        <span class="kx-chapter-no" id="kx-no" aria-hidden="true">00</span>
+                        <h3 class="kx-chapter-name" id="kx-name">All dishes</h3>
+                        <span class="kx-chapter-count" id="kx-count">55 dishes</span>
+                    </div>
+                    <div class="menu-body" id="menu-body" data-view="all">
+                    <section class="menu-category" data-cat="burger" aria-labelledby="mc-burger">
+                        <div class="menu-cat-header"><span class="mc-no">01</span><h3 id="mc-burger">Chicken Dinner Burger</h3><span class="badge-count">7 dishes</span></div>
+                        <ul class="menu-items-grid">
+                            <li class="menu-item" data-dish="chicken-dinner-filled-burger" data-cat="burger" data-name="Chicken Dinner Filled Burger" data-price="150" data-tag="Hot" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/chicken-dinner-filled-burger.webp" alt="Chicken Dinner Filled Burger" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Chicken Dinner Filled Burger <span class="badge-popular">Hot</span></span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹150</span><button class="fav-btn" type="button" aria-label="Favourite Chicken Dinner Filled Burger" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="classic-chicken-burger" data-cat="burger" data-name="Classic Chicken Burger" data-price="140" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/classic-chicken-burger.webp" alt="Classic Chicken Burger" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Classic Chicken Burger</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹140</span><button class="fav-btn" type="button" aria-label="Favourite Classic Chicken Burger" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="classic-grilled-chicken-burger" data-cat="burger" data-name="Classic Grilled Chicken Burger" data-price="140" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/classic-grilled-chicken-burger.webp" alt="Classic Grilled Chicken Burger" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Classic Grilled Chicken Burger</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹140</span><button class="fav-btn" type="button" aria-label="Favourite Classic Grilled Chicken Burger" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="juicy-cheesy-stuffed-burger" data-cat="burger" data-name="Juicy Cheesy Stuffed Burger" data-price="180" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/juicy-cheesy-stuffed-burger.webp" alt="Juicy Cheesy Stuffed Burger" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Juicy Cheesy Stuffed Burger</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹180</span><button class="fav-btn" type="button" aria-label="Favourite Juicy Cheesy Stuffed Burger" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="sky-storm-tnt-burger" data-cat="burger" data-name="Sky Storm TNT Burger" data-price="160" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/sky-storm-tnt-burger.webp" alt="Sky Storm TNT Burger" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Sky Storm TNT Burger</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹160</span><button class="fav-btn" type="button" aria-label="Favourite Sky Storm TNT Burger" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="sky-scraper-burger" data-cat="burger" data-name="Sky Scraper Burger (Tower)" data-price="320" data-tag="Best" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/sky-scraper-burger.webp" alt="Sky Scraper Burger (Tower)" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Sky Scraper Burger (Tower) <span class="badge-popular">Best</span></span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹320</span><button class="fav-btn" type="button" aria-label="Favourite Sky Scraper Burger (Tower)" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="double-town-chicken-burger" data-cat="burger" data-name="Double Town Chicken Burger (No Bun)" data-price="200" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/double-town-chicken-burger.webp" alt="Double Town Chicken Burger (No Bun)" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Double Town Chicken Burger (No Bun)</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹200</span><button class="fav-btn" type="button" aria-label="Favourite Double Town Chicken Burger (No Bun)" title="Favourite">♡</button></div>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="menu-category" data-cat="chicken" aria-labelledby="mc-chicken">
+                        <div class="menu-cat-header"><span class="mc-no">02</span><h3 id="mc-chicken">Fried Chicken</h3><span class="badge-count">6 dishes</span></div>
+                        <ul class="menu-items-grid">
+                            <li class="menu-item" data-dish="fried-chicken-1pc" data-cat="chicken" data-name="1 Pc Fried Chicken" data-price="80" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/fried-chicken-1pc.webp" alt="1 Pc Fried Chicken" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">1 Pc Fried Chicken</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹80</span><button class="fav-btn" type="button" aria-label="Favourite 1 Pc Fried Chicken" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="fried-chicken-2pc" data-cat="chicken" data-name="2 Pc Fried Chicken" data-price="150" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/fried-chicken-2pc.webp" alt="2 Pc Fried Chicken" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">2 Pc Fried Chicken</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹150</span><button class="fav-btn" type="button" aria-label="Favourite 2 Pc Fried Chicken" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="fried-chicken-3pc" data-cat="chicken" data-name="3 Pc Fried Chicken" data-price="230" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/fried-chicken-3pc.webp" alt="3 Pc Fried Chicken" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">3 Pc Fried Chicken</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹230</span><button class="fav-btn" type="button" aria-label="Favourite 3 Pc Fried Chicken" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="fried-chicken-4pc" data-cat="chicken" data-name="4 Pc Fried Chicken" data-price="280" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/fried-chicken-4pc.webp" alt="4 Pc Fried Chicken" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">4 Pc Fried Chicken</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹280</span><button class="fav-btn" type="button" aria-label="Favourite 4 Pc Fried Chicken" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="fried-chicken-5pc" data-cat="chicken" data-name="5 Pc Fried Chicken" data-price="400" data-tag="Value" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/fried-chicken-5pc.webp" alt="5 Pc Fried Chicken" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">5 Pc Fried Chicken <span class="badge-popular">Value</span></span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹400</span><button class="fav-btn" type="button" aria-label="Favourite 5 Pc Fried Chicken" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="crispy-chicken-strips" data-cat="chicken" data-name="6 Pc Crispy Chicken Strips" data-price="180" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/crispy-chicken-strips.webp" alt="6 Pc Crispy Chicken Strips" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">6 Pc Crispy Chicken Strips</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹180</span><button class="fav-btn" type="button" aria-label="Favourite 6 Pc Crispy Chicken Strips" title="Favourite">♡</button></div>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="menu-category" data-cat="bucket" aria-labelledby="mc-bucket">
+                        <div class="menu-cat-header"><span class="mc-no">03</span><h3 id="mc-bucket">Family Bucket</h3><span class="badge-count">3 dishes</span></div>
+                        <ul class="menu-items-grid">
+                            <li class="menu-item" data-dish="fried-chicken-8pc-mayo" data-cat="bucket" data-name="8 Pc Fried Chicken + 2 Mayo" data-price="580" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/fried-chicken-8pc-mayo.webp" alt="8 Pc Fried Chicken + 2 Mayo" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">8 Pc Fried Chicken + 2 Mayo</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹580</span><button class="fav-btn" type="button" aria-label="Favourite 8 Pc Fried Chicken + 2 Mayo" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="fried-chicken-bucket" data-cat="bucket" data-name="8 Pc Fried Chicken Bucket" data-price="530" data-tag="Popular" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/fried-chicken-bucket.webp" alt="8 Pc Fried Chicken Bucket" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">8 Pc Fried Chicken Bucket <span class="badge-popular">Popular</span></span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹530</span><button class="fav-btn" type="button" aria-label="Favourite 8 Pc Fried Chicken Bucket" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="mega-combo" data-cat="bucket" data-name="Mega Combo (16 Pc + Strips + Fries + Pepsi)" data-price="600" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/mega-combo.webp" alt="Mega Combo (16 Pc + Strips + Fries + Pepsi)" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Mega Combo (16 Pc + Strips + Fries + Pepsi)</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹600</span><button class="fav-btn" type="button" aria-label="Favourite Mega Combo (16 Pc + Strips + Fries + Pepsi)" title="Favourite">♡</button></div>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="menu-category" data-cat="grill" aria-labelledby="mc-grill">
+                        <div class="menu-cat-header"><span class="mc-no">04</span><h3 id="mc-grill">Grill</h3><span class="badge-count">2 dishes</span></div>
+                        <ul class="menu-items-grid">
+                            <li class="menu-item" data-dish="grilled-chicken-pepsi-half" data-cat="grill" data-name="Chicken Dinner Grilled Chicken + Pepsi Half" data-price="240" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/grilled-chicken-pepsi-half.webp" alt="Chicken Dinner Grilled Chicken + Pepsi Half" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Chicken Dinner Grilled Chicken + Pepsi Half</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹240</span><button class="fav-btn" type="button" aria-label="Favourite Chicken Dinner Grilled Chicken + Pepsi Half" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="grilled-chicken-pepsi-full" data-cat="grill" data-name="Chicken Dinner Grilled Chicken + Pepsi Full" data-price="450" data-tag="Best" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/grilled-chicken-pepsi-full.webp" alt="Chicken Dinner Grilled Chicken + Pepsi Full" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Chicken Dinner Grilled Chicken + Pepsi Full <span class="badge-popular">Best</span></span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹450</span><button class="fav-btn" type="button" aria-label="Favourite Chicken Dinner Grilled Chicken + Pepsi Full" title="Favourite">♡</button></div>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="menu-category" data-cat="shawarma" aria-labelledby="mc-shawarma">
+                        <div class="menu-cat-header"><span class="mc-no">05</span><h3 id="mc-shawarma">Shawarma</h3><span class="badge-count">5 dishes</span></div>
+                        <ul class="menu-items-grid">
+                            <li class="menu-item" data-dish="veg-shawarma" data-cat="shawarma" data-name="Veg Shawarma" data-price="95" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/veg-shawarma.webp" alt="Veg Shawarma" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Veg Shawarma</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹95</span><button class="fav-btn" type="button" aria-label="Favourite Veg Shawarma" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="chicken-shawarma" data-cat="shawarma" data-name="Chicken Shawarma" data-price="95" data-tag="Hot" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/chicken-shawarma.webp" alt="Chicken Shawarma" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Chicken Shawarma <span class="badge-popular">Hot</span></span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹95</span><button class="fav-btn" type="button" aria-label="Favourite Chicken Shawarma" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="crispy-chicken-shawarma" data-cat="shawarma" data-name="Crispy Chicken Shawarma" data-price="105" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/crispy-chicken-shawarma.webp" alt="Crispy Chicken Shawarma" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Crispy Chicken Shawarma</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹105</span><button class="fav-btn" type="button" aria-label="Favourite Crispy Chicken Shawarma" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="peri-peri-chicken-shawarma" data-cat="shawarma" data-name="Peri Peri Chicken Shawarma" data-price="130" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/peri-peri-chicken-shawarma.webp" alt="Peri Peri Chicken Shawarma" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Peri Peri Chicken Shawarma</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹130</span><button class="fav-btn" type="button" aria-label="Favourite Peri Peri Chicken Shawarma" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="bbq-chicken-shawarma" data-cat="shawarma" data-name="BBQ Chicken Shawarma" data-price="130" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/bbq-chicken-shawarma.webp" alt="BBQ Chicken Shawarma" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">BBQ Chicken Shawarma</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹130</span><button class="fav-btn" type="button" aria-label="Favourite BBQ Chicken Shawarma" title="Favourite">♡</button></div>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="menu-category" data-cat="rice" aria-labelledby="mc-rice">
+                        <div class="menu-cat-header"><span class="mc-no">06</span><h3 id="mc-rice">Chicken Dinner Rice Bowl</h3><span class="badge-count">4 dishes</span></div>
+                        <ul class="menu-items-grid">
+                            <li class="menu-item" data-dish="veg-schezwan-rice" data-cat="rice" data-name="Veg Schezwan Rice" data-price="100" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/veg-schezwan-rice.webp" alt="Veg Schezwan Rice" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Veg Schezwan Rice</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹100</span><button class="fav-btn" type="button" aria-label="Favourite Veg Schezwan Rice" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="chicken-dinner-schezwan-rice" data-cat="rice" data-name="Chicken Dinner Schezwan Rice" data-price="120" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/chicken-dinner-schezwan-rice.webp" alt="Chicken Dinner Schezwan Rice" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Chicken Dinner Schezwan Rice</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹120</span><button class="fav-btn" type="button" aria-label="Favourite Chicken Dinner Schezwan Rice" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="chicken-dinner-special-rice" data-cat="rice" data-name="Chicken Dinner Special Rice" data-price="130" data-tag="Special" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/chicken-dinner-special-rice.webp" alt="Chicken Dinner Special Rice" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Chicken Dinner Special Rice <span class="badge-popular">Special</span></span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹130</span><button class="fav-btn" type="button" aria-label="Favourite Chicken Dinner Special Rice" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="grilled-chicken-rice" data-cat="rice" data-name="Grilled Chicken Rice" data-price="110" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/grilled-chicken-rice.webp" alt="Grilled Chicken Rice" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Grilled Chicken Rice</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹110</span><button class="fav-btn" type="button" aria-label="Favourite Grilled Chicken Rice" title="Favourite">♡</button></div>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="menu-category" data-cat="wraps" aria-labelledby="mc-wraps">
+                        <div class="menu-cat-header"><span class="mc-no">07</span><h3 id="mc-wraps">Wraps / Quesadilla</h3><span class="badge-count">5 dishes</span></div>
+                        <ul class="menu-items-grid">
+                            <li class="menu-item" data-dish="veg-schezwan-quesadilla" data-cat="wraps" data-name="Veg Schezwan Quesadilla" data-price="140" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/veg-schezwan-quesadilla.webp" alt="Veg Schezwan Quesadilla" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Veg Schezwan Quesadilla</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹140</span><button class="fav-btn" type="button" aria-label="Favourite Veg Schezwan Quesadilla" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="grilled-paneer-wrap" data-cat="wraps" data-name="Grilled Paneer Wrap" data-price="160" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/grilled-paneer-wrap.webp" alt="Grilled Paneer Wrap" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Grilled Paneer Wrap</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹160</span><button class="fav-btn" type="button" aria-label="Favourite Grilled Paneer Wrap" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="grilled-chicken-wrap" data-cat="wraps" data-name="Grilled Chicken Wrap" data-price="110" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/grilled-chicken-wrap.webp" alt="Grilled Chicken Wrap" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Grilled Chicken Wrap</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹110</span><button class="fav-btn" type="button" aria-label="Favourite Grilled Chicken Wrap" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="creamy-chicken-wrap" data-cat="wraps" data-name="Creamy Chicken Wrap" data-price="110" data-tag="Try" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/creamy-chicken-wrap.webp" alt="Creamy Chicken Wrap" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Creamy Chicken Wrap <span class="badge-popular">Try</span></span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹110</span><button class="fav-btn" type="button" aria-label="Favourite Creamy Chicken Wrap" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="chicken-quesadilla" data-cat="wraps" data-name="Chicken Quesadilla" data-price="170" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/chicken-quesadilla.webp" alt="Chicken Quesadilla" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Chicken Quesadilla</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹170</span><button class="fav-btn" type="button" aria-label="Favourite Chicken Quesadilla" title="Favourite">♡</button></div>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="menu-category" data-cat="pizza" aria-labelledby="mc-pizza">
+                        <div class="menu-cat-header"><span class="mc-no">08</span><h3 id="mc-pizza">Pizza</h3><span class="badge-count">8 dishes</span></div>
+                        <ul class="menu-items-grid">
+                            <li class="menu-item" data-dish="peri-peri-chicken-pizza" data-cat="pizza" data-name="Peri Peri Chicken Pizza" data-price="160" data-tag="Hot" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/peri-peri-chicken-pizza.webp" alt="Peri Peri Chicken Pizza" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Peri Peri Chicken Pizza <span class="badge-popular">Hot</span></span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹160</span><button class="fav-btn" type="button" aria-label="Favourite Peri Peri Chicken Pizza" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="chicken-mexicana-pizza" data-cat="pizza" data-name="Chicken Mexicana Pizza" data-price="180" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/chicken-mexicana-pizza.webp" alt="Chicken Mexicana Pizza" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Chicken Mexicana Pizza</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹180</span><button class="fav-btn" type="button" aria-label="Favourite Chicken Mexicana Pizza" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="bbq-chicken-pizza" data-cat="pizza" data-name="BBQ Chicken Pizza" data-price="170" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/bbq-chicken-pizza.webp" alt="BBQ Chicken Pizza" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">BBQ Chicken Pizza</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹170</span><button class="fav-btn" type="button" aria-label="Favourite BBQ Chicken Pizza" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="classic-bbq-chicken-pizza" data-cat="pizza" data-name="Classic BBQ Chicken Pizza" data-price="180" data-tag="Best" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/classic-bbq-chicken-pizza.webp" alt="Classic BBQ Chicken Pizza" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Classic BBQ Chicken Pizza <span class="badge-popular">Best</span></span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹180</span><button class="fav-btn" type="button" aria-label="Favourite Classic BBQ Chicken Pizza" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="cottage-cheese-pizza" data-cat="pizza" data-name="Cottage Cheese Pizza" data-price="155" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/cottage-cheese-pizza.webp" alt="Cottage Cheese Pizza" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Cottage Cheese Pizza</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹155</span><button class="fav-btn" type="button" aria-label="Favourite Cottage Cheese Pizza" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="margherita-pizza" data-cat="pizza" data-name="Margherita Pizza" data-price="140" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/margherita-pizza.webp" alt="Margherita Pizza" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Margherita Pizza</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹140</span><button class="fav-btn" type="button" aria-label="Favourite Margherita Pizza" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="cheese-pizza" data-cat="pizza" data-name="Cheese Pizza" data-price="110" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/cheese-pizza.webp" alt="Cheese Pizza" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Cheese Pizza</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹110</span><button class="fav-btn" type="button" aria-label="Favourite Cheese Pizza" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="corn-pizza" data-cat="pizza" data-name="Corn Pizza" data-price="120" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/corn-pizza.webp" alt="Corn Pizza" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Corn Pizza</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹120</span><button class="fav-btn" type="button" aria-label="Favourite Corn Pizza" title="Favourite">♡</button></div>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="menu-category" data-cat="pasta" aria-labelledby="mc-pasta">
+                        <div class="menu-cat-header"><span class="mc-no">09</span><h3 id="mc-pasta">Pasta &amp; Maggi</h3><span class="badge-count">6 dishes</span></div>
+                        <ul class="menu-items-grid">
+                            <li class="menu-item" data-dish="classic-maggi" data-cat="pasta" data-name="Classic Maggi" data-price="55" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/classic-maggi.webp" alt="Classic Maggi" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Classic Maggi</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹55</span><button class="fav-btn" type="button" aria-label="Favourite Classic Maggi" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="maggi-with-cheese" data-cat="pasta" data-name="Classic Maggi with Cheese" data-price="70" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/maggi-with-cheese.webp" alt="Classic Maggi with Cheese" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Classic Maggi with Cheese</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹70</span><button class="fav-btn" type="button" aria-label="Favourite Classic Maggi with Cheese" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="egg-maggi" data-cat="pasta" data-name="Egg Maggi" data-price="65" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/egg-maggi.webp" alt="Egg Maggi" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Egg Maggi</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹65</span><button class="fav-btn" type="button" aria-label="Favourite Egg Maggi" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="chicken-cheese-maggi" data-cat="pasta" data-name="Chicken Cheese Maggi" data-price="100" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/chicken-cheese-maggi.webp" alt="Chicken Cheese Maggi" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Chicken Cheese Maggi</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹100</span><button class="fav-btn" type="button" aria-label="Favourite Chicken Cheese Maggi" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="chicken-alfredo" data-cat="pasta" data-name="Chicken Alfredo" data-price="190" data-tag="Chef&#x27;s Pick" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/chicken-alfredo.webp" alt="Chicken Alfredo" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Chicken Alfredo <span class="badge-popular">Chef&#x27;s Pick</span></span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹190</span><button class="fav-btn" type="button" aria-label="Favourite Chicken Alfredo" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="white-sauce-pasta" data-cat="pasta" data-name="White Sauce Pasta" data-price="160" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/white-sauce-pasta.webp" alt="White Sauce Pasta" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">White Sauce Pasta</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹160</span><button class="fav-btn" type="button" aria-label="Favourite White Sauce Pasta" title="Favourite">♡</button></div>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="menu-category" data-cat="snacks" aria-labelledby="mc-snacks">
+                        <div class="menu-cat-header"><span class="mc-no">10</span><h3 id="mc-snacks">Fries &amp; Starters</h3><span class="badge-count">5 dishes</span></div>
+                        <ul class="menu-items-grid">
+                            <li class="menu-item" data-dish="french-fries" data-cat="snacks" data-name="French Fries" data-price="80" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/french-fries.webp" alt="French Fries" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">French Fries</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹80</span><button class="fav-btn" type="button" aria-label="Favourite French Fries" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="hot-spicy-french-fries" data-cat="snacks" data-name="Hot &amp; Spicy French Fries" data-price="90" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/hot-spicy-french-fries.webp" alt="Hot &amp; Spicy French Fries" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Hot &amp; Spicy French Fries</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹90</span><button class="fav-btn" type="button" aria-label="Favourite Hot &amp; Spicy French Fries" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="loaded-baba-fries" data-cat="snacks" data-name="Loaded Baba Fries" data-price="130" data-tag="Must Try" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/loaded-baba-fries.webp" alt="Loaded Baba Fries" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Loaded Baba Fries <span class="badge-popular">Must Try</span></span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹130</span><button class="fav-btn" type="button" aria-label="Favourite Loaded Baba Fries" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="chicken-popcorn" data-cat="snacks" data-name="Chicken Popcorn" data-price="150" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/chicken-popcorn.webp" alt="Chicken Popcorn" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Chicken Popcorn</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹150</span><button class="fav-btn" type="button" aria-label="Favourite Chicken Popcorn" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="hot-crispy-wings" data-cat="snacks" data-name="Hot &amp; Crispy Wings" data-price="120" data-tag="Hot" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/hot-crispy-wings.webp" alt="Hot &amp; Crispy Wings" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--nonveg" title="Non-Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Hot &amp; Crispy Wings <span class="badge-popular">Hot</span></span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹120</span><button class="fav-btn" type="button" aria-label="Favourite Hot &amp; Crispy Wings" title="Favourite">♡</button></div>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="menu-category" data-cat="drinks" aria-labelledby="mc-drinks">
+                        <div class="menu-cat-header"><span class="mc-no">11</span><h3 id="mc-drinks">Mojitos &amp; Shakes</h3><span class="badge-count">4 dishes</span></div>
+                        <ul class="menu-items-grid">
+                            <li class="menu-item" data-dish="mint-mojito" data-cat="drinks" data-name="Mint Mojito" data-price="80" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/mint-mojito.webp" alt="Mint Mojito" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Mint Mojito</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹80</span><button class="fav-btn" type="button" aria-label="Favourite Mint Mojito" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="blue-angel" data-cat="drinks" data-name="Blue Angel" data-price="80" data-tag="Signature" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/blue-angel.webp" alt="Blue Angel" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Blue Angel <span class="badge-popular">Signature</span></span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹80</span><button class="fav-btn" type="button" aria-label="Favourite Blue Angel" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="vanilla-shake" data-cat="drinks" data-name="Vanilla Shake" data-price="90" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/vanilla-shake.webp" alt="Vanilla Shake" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Vanilla Shake</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹90</span><button class="fav-btn" type="button" aria-label="Favourite Vanilla Shake" title="Favourite">♡</button></div>
+                            </li>
+                            <li class="menu-item" data-dish="rose-milk-shake" data-cat="drinks" data-name="Rose Milk Shake" data-price="95" data-tag="" data-pos="50% 50%">
+                                <figure class="mi-thumb"><img src="menu-images/thumb/rose-milk-shake.webp" alt="Rose Milk Shake" width="320" height="240" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
+                                <div class="menu-item-left">
+                                    <span class="diet-badge diet-badge--veg" title="Veg"><span class="diet-dot"></span></span>
+                                    <span class="menu-item-name">Rose Milk Shake</span>
+                                </div>
+                                <div class="menu-item-right"><span class="menu-item-price">₹95</span><button class="fav-btn" type="button" aria-label="Favourite Rose Milk Shake" title="Favourite">♡</button></div>
+                            </li>
+                        </ul>
+                    </section>
+                        <p class="menu-empty" id="menu-empty" role="status">Nothing matches that search &ndash; try another dish.</p>
+                    </div>
+                </div>
+
+                <aside class="kx-stage" id="kx-stage" aria-label="Selected dish">
+                    <figure class="kx-photo" id="kx-photo">
+                        <img class="kx-img kx-img--a" alt="" width="800" height="600" decoding="async">
+                        <img class="kx-img kx-img--b" alt="" width="800" height="600" decoding="async">
+                        <span class="kx-photo-no" id="kx-pno" aria-hidden="true"></span>
+                    </figure>
+                    <div class="kx-cap" aria-live="polite">
+                        <span class="kx-cap-cat" id="kx-pcat"></span>
+                        <h4 class="kx-cap-name" id="kx-pname"></h4>
+                        <div class="kx-cap-row"><span class="kx-cap-price" id="kx-pprice"></span><span class="kx-cap-tag" id="kx-ptag"></span></div>
+                    </div>
+                </aside>
             </div>
         </div>
     </section>
@@ -429,12 +939,12 @@
                 <div>
                     <h4>Popular dishes</h4>
                     <ul>
-                        <li><a href="#menu" data-menu-cat="menu-bucket">Family fried bucket</a></li>
-                        <li><a href="#menu" data-menu-cat="menu-shawarma">Peri Peri chicken shawarma</a></li>
-                        <li><a href="#menu" data-menu-cat="menu-burger">Sky Scraper tower burger</a></li>
-                        <li><a href="#menu" data-menu-cat="menu-bucket">Chicken Dinner grilled chicken</a></li>
-                        <li><a href="#menu" data-menu-cat="menu-pizza">Classic BBQ chicken pizza</a></li>
-                        <li><a href="#menu" data-menu-cat="menu-drinks">Blue Angel mojito</a></li>
+                        <li><a href="#menu" data-menu-cat="bucket">Family fried bucket</a></li>
+                        <li><a href="#menu" data-menu-cat="shawarma">Peri Peri chicken shawarma</a></li>
+                        <li><a href="#menu" data-menu-cat="burger">Sky Scraper tower burger</a></li>
+                        <li><a href="#menu" data-menu-cat="grill">Chicken Dinner grilled chicken</a></li>
+                        <li><a href="#menu" data-menu-cat="pizza">Classic BBQ chicken pizza</a></li>
+                        <li><a href="#menu" data-menu-cat="drinks">Blue Angel mojito</a></li>
                     </ul>
                 </div>
                 <div class="footer-info">
